@@ -19,24 +19,27 @@ The platform requires no server, no installation, and no build step as it runs e
 ```
 climate-radar/
 ├── index.html              # Main application (self-contained, PIN-protected)
+├── proxy/
+│   └── deepseek-worker.js  # Optional Cloudflare Worker: DeepSeek key + feed proxy
 ├── docs/
-│   ├── ARCHITECTURE.md     # Technical design & component map
-│   ├── SIGNAL_TAXONOMY.md  # How signals are classified and scored
-│   ├── KEYWORD_GUIDE.md    # Keyword watch system documentation
-│   └── USER_GUIDE.md       # End-user operational guide
+│   ├── USER_GUIDE.md       # End-user operational guide
+│   ├── SIGNAL_TAXONOMY.md  # Risk levels, categories and scope
+│   ├── KEYWORD_GUIDE.md    # Watchlist and keyword guidance
+│   ├── ARCHITECTURE.md     # Technical design, scan pipeline, external services
+│   ├── DEEPSEEK_SETUP.md   # AI module and proxy setup
+│   └── PLATFORM_OPTIONS.md # Options beyond a single HTML file
 ├── data/
-│   ├── signal_template.json    # Schema for adding new signals
-│   └── keyword_watchlist.json  # Default keyword configuration
-├── config/
-│   └── radar_config.json       # Platform configuration settings
-├── scripts/
-│   ├── validate_links.py       # Automated source link validator
-│   └── export_report.py        # Batch PDF export utility
+│   └── keyword_watchlist.json  # Reference list of recommended watchlist words (not read by the page)
 ├── assets/
-│   └── README.md               # Asset management notes
-├── CHANGELOG.md                # Here we track every change in the repo
-├── CONTRIBUTING.md             # Want to contribute? Please read through this and I would be very delighted to get you involved. 
-└── .gitignore                  # Just a script to prevent unnecessary, sensitive, or system-generated files from being pushed to GitHub.
+│   └── README.md           # Asset management notes
+├── archive/                # Outdated files kept for reference (see archive/README.md)
+│   ├── v2.1/               # Previous index.html, README, CHANGELOG and docs
+│   ├── scripts/            # export_report.py, validate_links.py
+│   ├── config/             # radar_config.json
+│   └── data/               # signal_template.json
+├── CHANGELOG.md            # Every change in the repo
+├── CONTRIBUTING.md         # How to contribute
+└── .gitignore              # Keeps unnecessary, sensitive or generated files out of GitHub
 ```
 
 ---
@@ -47,13 +50,13 @@ climate-radar/
 |---|---|
 | Live Radar Display | Animated radar with blips representing active signals, color-coded by risk level |
 | Threat Matrix | Real-time count of High / Medium / Low risk signals |
-| Narrative Shift Index | Tracks directional changes in key climate language trends |
+| Theme mentions | Counts of key climate themes compared with the previous scan |
 | Keyword Watch | User-defined keyword scanning across all signal sources |
-| Link Verification | Automatic HEAD-check of every source URL on demand |
+| DeepSeek AI | Optional AI check of signals and an AI brief with source citations and evidence checks (see docs/DEEPSEEK_SETUP.md) |
+| Source health | Shows which feeds responded and how many items were kept, de-duplicated or dropped |
 | PDF Export | One-click export of current filtered signals as a classified report |
 | Live Scan | Fetches real-time signals from monitored climate sources with each scan run, updating the radar, signal feed, and counters with live data |
-| Freshness Badges | NEW / RECENT / STALE indicators calculated from today's date |
-| PIN Protection | SHA-256 hashed access code with session persistence |
+| Access code | SHA-256 hashed access code with session persistence (a convenience gate, not real security, since the code runs in the browser) |
 | Official Decisions | Searchable database of UNFCCC decisions and IPCC reports with direct links to source pages and PDF downloads |
 | Mobile Friendly | Fully responsive layout tested on Chrome for iPhone |
 
@@ -64,7 +67,7 @@ climate-radar/
 
 The platform is PIN-protected. Access credentials are distributed to authorized team members only via secure channel.
 
-To change the PIN: generate the SHA-256 hash of your new code and replace the `CORRECT_HASH` value in `index.html`.
+To change the PIN: generate the SHA-256 hash of your new code and replace the `HASH` value in `index.html`.
 
 ```bash
 # Generate a new PIN hash (example: new PIN is "9999")
@@ -137,28 +140,20 @@ Example:
 
 ## Signal Sources
 
-The platform monitors twelve live sources across climate journalism and official bodies:
+Sources are grouped and can be switched on or off in the app.
 
-**Climate Journalism**
+- **Climate news:** Carbon Brief, Climate Home News, Guardian Climate, BBC Science & Environment, Yale E360, Inside Climate News, Grist, Mongabay, DeSmog, CleanTechnica, E&E News
+- **UN and negotiations:** UN News Climate, IISD Earth Negotiations Bulletin
+- **Oil, gas and energy markets:** OilPrice.com, Rigzone
+- **Gulf and Middle East:** Arab News, The National (UAE), Al Jazeera
+- **Google News searches:** UNFCCC / COP, CBAM, fossil fuel transition, IPCC, Saudi / GCC climate, OPEC and climate policy, methane rules, plus one search per watchlist word
 
-- Carbon Brief
-- Climate Home News
-- The Guardian - Climate Crisis
-- DeSmog
-- Yale Environment 360
+Feeds are read through your own proxy if configured (see [docs/DEEPSEEK_SETUP.md](docs/DEEPSEEK_SETUP.md)), otherwise through free public relays.
 
-**Official Bodies**
+## DeepSeek AI module
 
-- UN Climate News
-- UNFCCC News
-- IPCC News
+Each scan can send up to 120 recent relevant articles to DeepSeek, which applies the criteria in [docs/SIGNAL_TAXONOMY.md](docs/SIGNAL_TAXONOMY.md) and writes a cited brief. Setup, costs and safeguards: [docs/DEEPSEEK_SETUP.md](docs/DEEPSEEK_SETUP.md).
 
-**Policy and Trade**
-
-- EU Climate
-- Reuters Environment
-- BBC Environment
-- E&E News
 ---
 
 ## Official Decisions Database
@@ -168,6 +163,12 @@ The platform includes a searchable database of key UNFCCC decisions and IPCC rep
 **UNFCCC decisions covered:** COP28 UAE Consensus, Loss and Damage Fund, COP27 Sharm Implementation Plan, COP26 Glasgow Pact, Article 6 Carbon Markets, Paris Agreement Articles 2 / 4 / 9, Global Stocktake Synthesis, COP29 NCQG.
 
 **IPCC documents covered:** AR6 Synthesis, WG1 / WG2 / WG3, SR1.5, SRCCL, SROCC, AR7 status, Chapter 6 Energy Systems, Chapter 17 Just Transition.
+
+---
+
+## Moving beyond one HTML file
+
+See [docs/PLATFORM_OPTIONS.md](docs/PLATFORM_OPTIONS.md) for options (proxy, full web app, daily digest, desktop, Microsoft 365) and a recommendation.
 
 ---
 

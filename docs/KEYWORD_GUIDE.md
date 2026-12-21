@@ -72,29 +72,26 @@ blue carbon
 
 ---
 
-## How the Matching Works
+## How the Matching Works (V2.4)
 
-A signal is matched if **any** keyword appears in:
-1. The signal **title**
-2. The signal **summary**
-3. The signal's internal **keyword tags**
+A signal matches a watchlist word if the word appears in its **title** or **feed summary**.
 
-Matching is case-insensitive. Partial matches are supported (e.g., "carbon" matches "carbon border", "carbon tax", "carbon market").
+Matching is case-insensitive and **whole-word**: "law" does not match "flaw", and "carbon" matches "carbon tax" but not "carbonated". For a broader catch, add the variants you care about (for example "carbon market" and "carbon markets").
 
 ---
 
 ## Tips
-All keywords are managed directly in the Keyword Watch bar at the top of the Intelligence Feed. Type a term in the input field and press Enter to add it. Keywords appear as chips and can be removed at any time by clicking the x next to them. Once your list is set, click SCAN and switch to the KEYWORD RESULTS tab to see what matched.
 
-A few things worth keeping in mind as you build your watchlist:
+Add a word in the **Watchlist** box on the left and press Enter. Click a word to remove it. Results update instantly, before or after a scan, and each word shows its match count. "Show only these" (or "Watchlist matches only" in the Signals tab) filters the feed.
 
-- **Combine broad + specific:** Adding both "methane" and "OGMP 2.0" at the same time means you will catch general methane coverage as well as signals specifically referencing the Oil and Gas Methane Partnership framework. One does not replace the other.
-- **Use institution names:** Typing "IEA" and pressing Enter will surface any signal that mentions the International Energy Agency, whether it is the original source or just referenced in the text.
-- **Policy codes:** Terms like "Article 6", "CBAM", and "GST" are specific enough that almost every result they return will be relevant. These are worth keeping in your watchlist permanently during active negotiation cycles.
-- **Avoid single letters:** A single word like "gas" or "oil" will match too many unrelated signals and make the results hard to read. Use "natural gas", "oil demand", or "fossil fuel" instead to keep results focused.
+- **Combine broad + specific:** "methane" and "OGMP" together catch general and framework-specific coverage.
+- **Use institution names:** "IEA", "UNEP", "World Bank".
+- **Policy codes:** "Article 6", "CBAM", "GST" are precise and worth keeping during negotiation cycles.
+- **Avoid single generic words** like "gas" or "oil"; use "natural gas", "oil demand", "fossil fuel".
+- With **Google News searches** switched on, every watchlist word also gets its own news search on the next scan, so the watchlist widens what is collected.
 
 ---
 
-## Exporting Keyword Results
+## Exporting
 
-After running a keyword scan, switch to the **KEYWORD RESULTS** tab, then click **PDF** and the export will reflect only the keyword-matched signals currently visible.
+Tick "Watchlist matches only", then **Export PDF**: the report contains exactly the signals shown.

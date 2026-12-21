@@ -5,22 +5,23 @@ This is a private project. Contributions are limited to authorized team members.
 
 ---
 
-## Adding New Signals
+## Adding or Changing Sources
 
-1. Identify a new climate development with strategic relevance to Saudi / Arab Group positions
-2. Copy the template from `data/signal_template.json`
-3. In `index.html`, add the new signal object to `ALL_ALERTS[]`
-4. Verify the source link resolves to the correct page
-5. Run `python3 scripts/validate_links.py` to confirm the link is live
-6. Update `CHANGELOG.md` with the change
+Signals are collected live by each scan, so they are no longer typed into `index.html`.
 
-**Signal quality checklist:**
-- [ ] Link points to the specific page (not homepage)
-- [ ] `linkNote` identifies the exact section
-- [ ] Summary explicitly mentions Saudi / GCC / Arab Group implications
-- [ ] Keywords include relevant technical and institutional terms
-- [ ] Risk level is justified in context of Saudi negotiating position
-- [ ] Date uses `daysAgo(N)` with appropriate recency
+1. Find the source's RSS feed URL and confirm it returns current articles
+2. In `index.html`, add `{name:'…',url:'…'}` to the right group in `SOURCE_GROUPS`
+3. If you use the proxy, add the site's domain to `FEED_HOSTS` in `proxy/deepseek-worker.js`
+4. Run a scan and check the source under "Sources responded"
+5. Update `CHANGELOG.md`
+
+## Changing Risk Criteria
+
+Risk criteria are defined in `docs/SIGNAL_TAXONOMY.md`. If you change them, update both places in `index.html` so they stay consistent:
+- the DeepSeek instructions in `aiTriage`
+- the keyword lists `HIGH_TERMS`, `MEDIUM_TERMS`, `LOW_TERMS`, `OUT_OF_SCOPE_TERMS` and `POLICY_ANCHORS`
+
+(The previous "Adding New Signals" steps for V2.1 are kept in `archive/v2.1/CONTRIBUTING.md`.)
 
 ---
 
@@ -28,7 +29,7 @@ This is a private project. Contributions are limited to authorized team members.
 
 1. Decide on a new PIN
 2. Generate the hash: `python3 -c "import hashlib; print(hashlib.sha256('NEWPIN'.encode()).hexdigest())"`
-3. Replace `CORRECT_HASH` in `index.html`
+3. Replace the `HASH` value in `index.html`
 4. Distribute the new PIN via secure channel to team members
 5. Do NOT commit the PIN in plaintext anywhere
 
@@ -36,9 +37,9 @@ This is a private project. Contributions are limited to authorized team members.
 
 ## Code Style
 
-- All JavaScript uses concise inline style (matching existing code pattern)
-- React state kept flat (no nested state objects)
-- Inline styles only (no separate CSS files)
+- Single file: all code and styles stay in `index.html`
+- Colours come from the CSS variables at the top, so light and dark themes both work
+- React state kept flat where possible
 - Comments in English
 
 ---
