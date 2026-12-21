@@ -15,6 +15,17 @@
   --bg:#020b0a;--panel:rgba(0,12,9,.75);--line:rgba(0,200,120,.14);--line2:rgba(0,200,120,.28);
   --text:#d4eadf;--muted:rgba(180,220,200,.62);--faint:rgba(180,220,200,.4);
   --accent:#00e87a;--high:#ff5252;--med:#ffb020;--low:#00c878;--ai:#7cb8ff;
+  --header:rgba(1,8,7,.97);--input:rgba(0,30,20,.5);--hover:rgba(0,200,120,.07);--btn:rgba(0,200,120,.06);--btn-hover:rgba(0,200,120,.14);
+  --drawer:#030f0c;--modal:#04130f;--scroll:#0d3326;--warn-text:#ffd27a;--err-text:#ff9c9c;--side-glow:rgba(0,50,28,.35);--radar:0,200,140;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#f4f7f5;--panel:#ffffff;--line:rgba(0,90,60,.14);--line2:rgba(0,90,60,.3);
+  --text:#12261d;--muted:#3e5a4d;--faint:#647d71;
+  --accent:#00804f;--high:#c62828;--med:#a15c00;--low:#1b7f52;--ai:#2a62c4;
+  --header:#ffffff;--input:#ffffff;--hover:rgba(0,128,79,.06);--btn:rgba(0,128,79,.05);--btn-hover:rgba(0,128,79,.12);
+  --drawer:#ffffff;--modal:#ffffff;--scroll:#b9cfc4;--warn-text:#7a4a00;--err-text:#a31515;--side-glow:rgba(0,128,79,.07);--radar:0,120,80;
+  color-scheme:light;
 }
 html,body,#root{height:100%}
 body{background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);font-size:14px;line-height:1.5}
@@ -22,26 +33,28 @@ a{color:var(--accent)}
 button{font:inherit;cursor:pointer}
 button:disabled{opacity:.45;cursor:not-allowed}
 input,select{font:inherit;color:var(--text)}
-::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#0d3326;border-radius:3px}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:3px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
 
 .app{height:100vh;display:flex;flex-direction:column}
-.header{display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid var(--line);background:rgba(1,8,7,.97)}
+.header{display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--header)}
 .brand{font-family:Orbitron,sans-serif;font-weight:900;font-size:20px;letter-spacing:3px;color:var(--accent)}
 .sub{font-size:12px;color:var(--faint)}
 .spacer{flex:1}
+.wl-note{font-size:12px;color:var(--faint);margin-top:6px;line-height:1.45}
+.chip.hit{border-color:var(--accent);color:var(--accent)}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
 .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
-.btn{padding:7px 14px;border-radius:6px;border:1px solid var(--line2);background:rgba(0,200,120,.06);color:var(--text);font-size:13px}
-.btn:hover:not(:disabled){background:rgba(0,200,120,.14)}
-.btn.primary{background:rgba(0,232,122,.16);border-color:rgba(0,232,122,.55);color:var(--accent);font-weight:600}
-.btn.ai{border-color:rgba(124,184,255,.5);color:var(--ai);background:rgba(124,184,255,.08)}
+.btn{padding:7px 14px;border-radius:6px;border:1px solid var(--line2);background:var(--btn);color:var(--text);font-size:13px}
+.btn:hover:not(:disabled){background:var(--btn-hover)}
+.btn.primary{background:var(--btn-hover);border-color:var(--accent);color:var(--accent);font-weight:600}
+.btn.ai{border-color:var(--ai);color:var(--ai);background:transparent}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
 .btn.sm{padding:4px 10px;font-size:12px}
 
 .body{flex:1;display:flex;min-height:0}
-.side{width:300px;flex-shrink:0;border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px;overflow-y:auto;background:radial-gradient(ellipse at top,rgba(0,50,28,.35),transparent 70%)}
+.side{width:300px;flex-shrink:0;border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px;overflow-y:auto;background:radial-gradient(ellipse at top,var(--side-glow),transparent 70%)}
 .main{flex:1;display:flex;flex-direction:column;min-width:0}
 .counts{display:flex;gap:8px;width:100%}
 .count{flex:1;text-align:center;padding:8px 4px;border-radius:6px;border:1px solid var(--line)}
@@ -55,14 +68,14 @@ input,select{font:inherit;color:var(--text)}
 .tab{padding:11px 14px;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-size:14px}
 .tab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 20px;border-bottom:1px solid var(--line)}
-.input{background:rgba(0,30,20,.5);border:1px solid var(--line2);border-radius:6px;padding:7px 10px;outline:none}
+.input{background:var(--input);border:1px solid var(--line2);border-radius:6px;padding:7px 10px;outline:none}
 .input:focus{border-color:var(--accent)}
 .toggle{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
 .content{flex:1;overflow-y:auto;padding:14px 20px}
 .summary-line{font-size:12px;color:var(--faint);margin-bottom:10px}
 
 .card{padding:12px 14px;margin-bottom:8px;border:1px solid var(--line);border-left:3px solid var(--low);border-radius:6px;background:var(--panel);cursor:pointer}
-.card:hover,.card.on{background:rgba(0,200,120,.07);border-color:var(--line2)}
+.card:hover,.card.on{background:var(--hover);border-color:var(--line2)}
 .card-top{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
 .card h3{font-size:14px;font-weight:600;line-height:1.4}
 .meta{font-size:12px;color:var(--faint);margin-top:5px;display:flex;gap:10px;flex-wrap:wrap}
@@ -71,16 +84,16 @@ input,select{font:inherit;color:var(--text)}
 .chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;border:1px solid var(--line2);color:var(--muted);margin:2px 3px 0 0}
 .chip.x{cursor:pointer}
 
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:#030f0c;border-left:1px solid var(--line2);z-index:50;overflow-y:auto;padding:20px;box-shadow:-10px 0 30px rgba(0,0,0,.5)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--drawer);border-left:1px solid var(--line2);z-index:50;overflow-y:auto;padding:20px;box-shadow:-10px 0 30px rgba(0,0,0,.5)}
 .drawer h2{font-size:16px;line-height:1.45;margin:8px 0 10px}
 .section{margin-top:14px}
 .section h4{font-size:11px;letter-spacing:1.5px;color:var(--faint);font-weight:600;margin-bottom:6px;text-transform:uppercase}
-.ai-box{border:1px solid rgba(124,184,255,.35);background:rgba(124,184,255,.06);border-radius:6px;padding:12px}
-.warn{border:1px solid rgba(255,176,32,.4);background:rgba(255,176,32,.08);color:#ffd27a;border-radius:6px;padding:8px 10px;font-size:12px}
-.err{border:1px solid rgba(255,82,82,.4);background:rgba(255,82,82,.08);color:#ff9c9c;border-radius:6px;padding:8px 10px;font-size:12px}
+.ai-box{border:1px solid var(--ai);background:transparent;border-radius:6px;padding:12px}
+.warn{border:1px solid rgba(255,176,32,.4);background:rgba(255,176,32,.08);color:var(--warn-text);border-radius:6px;padding:8px 10px;font-size:12px}
+.err{border:1px solid rgba(255,82,82,.4);background:rgba(255,82,82,.08);color:var(--err-text);border-radius:6px;padding:8px 10px;font-size:12px}
 .ok{color:var(--low)}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
-.modal{width:min(520px,100%);background:#04130f;border:1px solid var(--line2);border-radius:10px;padding:20px;max-height:90vh;overflow-y:auto}
+.modal{width:min(520px,100%);background:var(--modal);border:1px solid var(--line2);border-radius:10px;padding:20px;max-height:90vh;overflow-y:auto}
 .field{margin-top:12px}
 .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
 .field .input{width:100%}
@@ -341,9 +354,10 @@ const Radar=({signals,size=220})=>{
     const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let ang=0,raf;const GA=2.39996;const rMap={High:.32,Medium:.6,Low:.85};
     const draw=()=>{
+      const RC=getComputedStyle(document.documentElement).getPropertyValue('--radar').trim()||'0,200,140';
       const W=c.width,cx=W/2,cy=W/2,R=W/2-6;ctx.clearRect(0,0,W,W);
-      [.33,.66,1].forEach(r=>{ctx.beginPath();ctx.arc(cx,cy,R*r,0,Math.PI*2);ctx.strokeStyle='rgba(0,200,140,'+(r===1?.25:.1)+')';ctx.lineWidth=1;ctx.stroke();});
-      if(!reduce){for(let i=0;i<50;i++){const sa=ang-i*Math.PI/90;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,sa,sa+Math.PI/90);ctx.fillStyle='rgba(0,230,140,'+(1-i/50)*.16+')';ctx.fill();}}
+      [.33,.66,1].forEach(r=>{ctx.beginPath();ctx.arc(cx,cy,R*r,0,Math.PI*2);ctx.strokeStyle='rgba('+RC+','+(r===1?.35:.15)+')';ctx.lineWidth=1;ctx.stroke();});
+      if(!reduce){for(let i=0;i<50;i++){const sa=ang-i*Math.PI/90;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,sa,sa+Math.PI/90);ctx.fillStyle='rgba('+RC+','+(1-i/50)*.18+')';ctx.fill();}}
       live.current.forEach((s,i)=>{
         const a=(i*GA)%(Math.PI*2),r=rMap[s.risk]||.6;
         const col=s.risk==='High'?'255,82,82':s.risk==='Medium'?'255,176,32':'0,200,120';
@@ -445,6 +459,8 @@ function App(){
   const[newKw,setNewKw]=useState('');
   const[sel,setSel]=useState(null);
 
+  const[theme,setTheme]=useState(()=>store.get('cr_theme',window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+  useEffect(()=>{document.documentElement.setAttribute('data-theme',theme);store.set('cr_theme',theme);},[theme]);
   const[ai,setAi]=useState(loadAI);const[showAI,setShowAI]=useState(false);
   const[aiBusy,setAiBusy]=useState('');const[aiErr,setAiErr]=useState('');
   const[brief,setBrief]=useState(null);
@@ -462,13 +478,15 @@ function App(){
 
   const kwHits=s=>findTerms(s.title+' '+s.summary,keywords);
   const effRisk=s=>s.ai?.risk||s.risk;
-  const visible=useMemo(()=>signals.filter(s=>
+  const pool=useMemo(()=>signals.filter(s=>s.relevant||kwHits(s).length>0),[signals,keywords]);
+  const watchMatches=pool.filter(s=>kwHits(s).length>0).length;
+  const visible=useMemo(()=>pool.filter(s=>
     (s.ai?s.ai.relevant!==false:true)&&
     (category==='All'||s.category===category)&&
     (days===0||s.date===null||daysOld(s.date)<=days)&&
     (!watchOnly||kwHits(s).length>0)&&
     (!search||(s.title+' '+s.summary).toLowerCase().includes(search.toLowerCase()))
-  ).sort((a,b)=>RISK_ORDER[effRisk(a)]-RISK_ORDER[effRisk(b)]||((b.date?.getTime()||0)-(a.date?.getTime()||0))),[signals,category,days,watchOnly,search,keywords]);
+  ).sort((a,b)=>RISK_ORDER[effRisk(a)]-RISK_ORDER[effRisk(b)]||((b.date?.getTime()||0)-(a.date?.getTime()||0))),[pool,category,days,watchOnly,search,keywords]);
   const aiDismissed=signals.filter(s=>s.ai&&s.ai.relevant===false).length;
   const counts={High:0,Medium:0,Low:0};visible.forEach(s=>counts[effRisk(s)]++);
 
@@ -487,15 +505,15 @@ function App(){
       const desc=(tmp.textContent||'').replace(/\s+/g,' ').trim().slice(0,800);
       if(title.length<6)return;
       const key=normTitle(title);if(seen.has(key)){dupes++;return;}seen.add(key);
-      const c=classify(title,desc);if(!c.relevant){offTopic++;return;}
+      const c=classify(title,desc);if(!c.relevant)offTopic++;
       const date=parseDate(item.pubDate);if(!date)undated++;
       out.push({id:String(out.length+1),title,summary:desc||title,source:r.src.name,date,link:safeUrl(item.link),...c});
     }));
-    const t=themeCounts(out);
+    const t=themeCounts(out.filter(x=>x.relevant));
     const last=store.get('cr_last_themes',null);
     if(last){setPrevThemes(last);store.set('cr_prev_themes',last);}
-    store.set('cr_last_themes',{at:new Date().toISOString(),counts:t,n:out.length});
-    setCurThemes({counts:t,n:out.length});
+    store.set('cr_last_themes',{at:new Date().toISOString(),counts:t,n:out.length-offTopic});
+    setCurThemes({counts:t,n:out.length-offTopic});
     setSignals(out);setSel(null);
     setScan({at:new Date(),sources:results.map(r=>({name:r.src.name,ok:r.ok,count:r.items.length,error:r.error,via:r.via})),fetched,offTopic,dupes,undated});
     setScanning(false);setProgress('');
@@ -522,7 +540,7 @@ function App(){
     setAiBusy('');
   };
   const addKw=()=>{const k=newKw.trim();if(k&&!keywords.some(x=>x.toLowerCase()===k.toLowerCase()))setKeywords([...keywords,k]);setNewKw('');};
-  const openSignal=id=>{const s=signals.find(x=>x.id===id);if(s){setSel(s);}};
+  const openSignal=id=>{const s=pool.find(x=>x.id===id);if(s){setSel(s);}};
 
   if(!authed)return(
     <div style={{height:'100vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:12}}>
@@ -548,6 +566,7 @@ function App(){
       <button className="pill" style={{background:'none',color:aiReady?'var(--ai)':'var(--faint)'}} onClick={()=>setShowAI(true)} title="DeepSeek settings">
         <span className="dot"/>{aiReady?'DeepSeek: '+ai.model:'DeepSeek: not set up'}
       </button>
+      <button className="btn sm" onClick={()=>setTheme(theme==='dark'?'light':'dark')} title="Switch between dark and light mode" aria-label="Switch theme">{theme==='dark'?'☀ Light':'☾ Dark'}</button>
       <button className="btn sm" disabled={!visible.length} onClick={()=>makePDF(visible,brief,{scanAt:scan?.at,sourcesOk:okSources+'/'+(scan?.sources.length||0),model:ai.model})}>Export PDF</button>
     </div>
 
@@ -566,20 +585,22 @@ function App(){
             <table className="t" style={{marginTop:6}}><tbody>
               {scan.sources.map(s=><tr key={s.name}><td>{s.name}</td><td style={{textAlign:'right',color:s.ok?'var(--low)':'var(--high)'}}>{s.ok?s.count+' items':s.error||'failed'}</td></tr>)}
             </tbody></table>
-            <div className="note" style={{marginTop:6}}>{scan.fetched} items fetched, {scan.dupes} duplicates removed, {scan.offTopic} dropped as off-topic{scan.undated?', '+scan.undated+' without a date':''}.</div>
+            <div className="note" style={{marginTop:6}}>{scan.fetched} items fetched, {scan.dupes} duplicates removed, {scan.offTopic} set aside as off-topic (shown only if they match your watchlist){scan.undated?', '+scan.undated+' without a date':''}.</div>
           </details>
         )}
         <div className="box">
           <h4>Watchlist</h4>
-          <div>{keywords.map(k=><span key={k} className="chip x" onClick={()=>setKeywords(keywords.filter(x=>x!==k))} title="Remove">{k} ×</span>)}</div>
+          <div>{keywords.map(k=>{const n=pool.filter(s=>termRe(k).test(s.title+' '+s.summary)).length;return <span key={k} className={'chip x'+(n?' hit':'')} onClick={()=>setKeywords(keywords.filter(x=>x!==k))} title="Click to remove">{k}{scan?' ('+n+')':''} ×</span>;})}</div>
           <input className="input" style={{width:'100%',marginTop:8,fontSize:13}} value={newKw} onChange={e=>setNewKw(e.target.value)} onKeyDown={e=>e.key==='Enter'&&addKw()} placeholder="Add a word and press Enter"/>
+          {scan&&<div style={{marginTop:8,fontSize:13}}>{watchMatches} signal{watchMatches===1?'':'s'} match now. <button className="btn ghost sm" style={{padding:0,color:'var(--accent)'}} onClick={()=>{setWatchOnly(!watchOnly);setTab('signals');}}>{watchOnly?'Show all':'Show only these'}</button></div>}
+          <div className="wl-note">Words you want to keep an eye on. Matching signals are marked "Watchlist" and counted here. You can add or remove words before or after a scan: results update straight away, no rescan needed. A watchlist word also brings back articles the topic filter set aside.</div>
         </div>
       </div>
 
       {/* MAIN */}
       <div className="main">
         <div className="tabs">
-          {[['signals','Signals'+(signals.length?' ('+visible.length+')':'')],['brief','Brief'],['decisions','Decisions library']].map(([k,l])=>
+          {[['signals','Signals'+(pool.length?' ('+visible.length+')':'')],['brief','Brief'],['decisions','Decisions library']].map(([k,l])=>
             <button key={k} className={'tab'+(tab===k?' on':'')} onClick={()=>setTab(k)}>{l}</button>)}
         </div>
 
@@ -590,14 +611,14 @@ function App(){
             <input className="input" style={{flex:1,minWidth:160}} value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search signals"/>
             <select className="input" value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(c=><option key={c}>{c==='All'?'All categories':c}</option>)}</select>
             <select className="input" value={days} onChange={e=>setDays(+e.target.value)}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option><option value={0}>Any date</option></select>
-            <label className="toggle"><input type="checkbox" checked={watchOnly} onChange={e=>setWatchOnly(e.target.checked)}/> Watchlist only</label>
-            {aiReady&&signals.length>0&&<button className="btn ai sm" onClick={runTriage} disabled={!!aiBusy||!visible.some(s=>!s.ai)} title="DeepSeek reviews up to 25 shown items that have not been checked yet">{aiBusy==='triage'?<span><span className="spin"/> Checking…</span>:'AI check top 25'}</button>}
+            <label className="toggle"><input type="checkbox" checked={watchOnly} onChange={e=>setWatchOnly(e.target.checked)}/> Watchlist matches only</label>
+            {aiReady&&pool.length>0&&<button className="btn ai sm" onClick={runTriage} disabled={!!aiBusy||!visible.some(s=>!s.ai)} title="DeepSeek reviews up to 25 shown items that have not been checked yet">{aiBusy==='triage'?<span><span className="spin"/> Checking…</span>:'AI check top 25'}</button>}
           </div>
           <div className="content">
-            {scan&&<div className="summary-line">Showing {visible.length} of {signals.length} relevant signals. Risk is a keyword flag until an item is AI-checked.{aiDismissed?' '+aiDismissed+' hidden as not relevant by AI.':''}</div>}
-            {!signals.length&&!scanning&&(
+            {scan&&<div className="summary-line">Showing {visible.length} of {pool.length} signals. Risk is a keyword flag until an item is AI-checked.{aiDismissed?' '+aiDismissed+' hidden as not relevant by AI.':''}</div>}
+            {!pool.length&&!scanning&&(
               <div className="empty">{scan?<>No source returned relevant items.<br/>Free public relays may be down. Try again in a minute.</>:<>Press <b>Run scan</b> to fetch the latest news from {RSS_SOURCES.length} climate sources.</>}</div>)}
-            {signals.length>0&&!visible.length&&<div className="empty">No signals match these filters. Try "Any date" or clear the search.</div>}
+            {pool.length>0&&!visible.length&&<div className="empty">No signals match these filters. Try "Any date" or clear the search.</div>}
             {visible.map(s=>{
               const r=effRisk(s);const hits=kwHits(s);
               return(
@@ -614,7 +635,7 @@ function App(){
 
         {tab==='brief'&&(
           <div className="content">
-            {!signals.length?<div className="empty">Run a scan first. The brief is built only from what the scan finds.</div>:<>
+            {!pool.length?<div className="empty">Run a scan first. The brief is built only from what the scan finds.</div>:<>
               <div className="box" style={{marginBottom:14}}>
                 <h4>What this scan found</h4>
                 <div>{visible.length} signals in view: <b style={{color:'var(--high)'}}>{counts.High} high</b>, <b style={{color:'var(--med)'}}>{counts.Medium} medium</b>, <b style={{color:'var(--low)'}}>{counts.Low} low</b>.</div>
@@ -682,7 +703,7 @@ function App(){
         <div style={{display:'flex',gap:6,flexWrap:'wrap'}}><RiskBadge risk={sel.risk}/><span className="badge" style={{color:'var(--muted)',borderColor:'var(--line2)'}}>{sel.category}</span></div>
         <div className="section"><h4>Feed summary</h4><div style={{color:'var(--muted)'}}>{sel.summary}</div></div>
         <div className="section"><h4>Why it is here</h4>
-          <div className="note">Matched topic words: {sel.relTerms.join(', ')}.<br/>{sel.riskTerms.length?'Keyword risk flag "'+sel.risk+'" because of: '+sel.riskTerms.join(', ')+'.':'No risk words found, so the keyword flag is the default "Medium".'}{kwHits(sel).length?<><br/>Watchlist: {kwHits(sel).join(', ')}.</>:null}</div>
+          <div className="note">{sel.relevant?<>Matched topic words: {sel.relTerms.join(', ')}.</>:<>No climate topic words found. Shown only because it contains your watchlist words.</>}<br/>{sel.riskTerms.length?'Keyword risk flag "'+sel.risk+'" because of: '+sel.riskTerms.join(', ')+'.':'No risk words found, so the keyword flag is the default "Medium".'}{kwHits(sel).length?<><br/>Watchlist: {kwHits(sel).join(', ')}.</>:null}</div>
         </div>
         <div className="section"><h4>AI assessment</h4>
           {sel.ai?<div className="ai-box">
