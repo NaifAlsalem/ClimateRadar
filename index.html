@@ -155,26 +155,39 @@ const store={
 /* ── CLASSIFICATION (transparent keyword rules) ──────────────
    Every flag shows the exact words that triggered it, so a user can
    judge it. These are screening flags, not assessments. */
-const RELEVANCE_TERMS=['climate','unfccc','cop29','cop30','cop31','cop32','ipcc','paris agreement','emission','emissions','carbon','methane','fossil fuel','fossil fuels','oil','gas','lng','coal','opec','net zero','net-zero','decarbonisation','decarbonization','renewable','renewables','hydrogen','cbam','ndc','ndcs','global stocktake','loss and damage','adaptation','climate finance','just transition','article 6','energy transition','greenhouse','warming','1.5c','1.5 degrees','g20','g7','saudi','gcc','arab group','petrochemical','petrochemicals','ccs','carbon capture'];
-const HIGH_TERMS=['phase-out','phase out','phaseout','transition away','fossil fuel phase','binding target','legally binding','cbam','carbon border','unabated','ban on new oil','ban on new gas','end fossil fuel','fossil fuel subsidies','export ban','tariff','sanction'];
-const LOW_TERMS=['opportunity','partnership','cooperation','investment in renewables','green hydrogen','blue carbon','agreement signed','achievement'];
+// Criteria follow docs/SIGNAL_TAXONOMY.md and docs/KEYWORD_GUIDE.md.
+// Scope: climate policy, negotiations, narrative, finance, alliances, and Saudi / Arab strategic positioning in climate fora.
+// Bare "oil" / "gas" are deliberately not used (KEYWORD_GUIDE: they match too many unrelated stories).
+const RELEVANCE_TERMS=['climate','climate change','unfccc','cop29','cop30','cop31','cop32','ipcc','iea','unep','paris agreement','emissions','greenhouse','carbon','methane','flaring','ogmp','fossil fuel','fossil fuels','oil demand','natural gas','lng','coal','opec','net zero','net-zero','decarbonisation','decarbonization','renewable','renewables','hydrogen','cbam','carbon tax','ndc','ndcs','gst','global stocktake','loss and damage','adaptation','climate finance','just transition','cbdr','historical responsibility','article 6','carbon market','voluntary carbon','redd+','blue carbon','energy transition','energy security','1.5c','1.5 degrees','arab group','vision 2030','petrochemical','petrochemicals','ccs','carbon capture'];
+// Security / military / incident stories are out of scope unless they also carry a climate policy or negotiation term.
+const OUT_OF_SCOPE_TERMS=['drone','drones','missile','missiles','attack','attacks','attacked','airstrike','strike on','militant','militants','houthi','houthis','terror','terrorist','explosion','blast','killed','war','military','troops','shelling','hijack','piracy','sabotage','fire at','spill'];
+const POLICY_ANCHORS=['unfccc','cop29','cop30','cop31','cop32','ipcc','paris agreement','negotiation','negotiators','cbam','carbon tax','ndc','global stocktake','loss and damage','climate finance','just transition','article 6','carbon market','net zero','phase-out','phase out','transition away','arab group','climate policy','regulation','directive'];
+// HIGH: taxonomy "immediate or near-term strategic threat" (binding language, trade/fiscal policy such as CBAM, phase-out narrative).
+const HIGH_TERMS=['phase-out','phase out','phaseout','transition away','fossil fuel phase','unabated','unabated fossil fuels','binding target','legally binding','cbam','carbon border','carbon tax','net zero mandate','fossil fuel subsidy','fossil fuel subsidies','end fossil fuel','ban on new oil','ban on new gas'];
+// MEDIUM: taxonomy "developing threats or opportunities" (proposals, consultations, finance mechanisms under design).
+const MEDIUM_TERMS=['proposal','proposed','draft','consultation','negotiating text','under negotiation','roadmap','pledge','ncqg','loss and damage','article 6','methane','flaring','ogmp','carbon market','just transition'];
+// LOW: taxonomy "informational or favorable" (validation of Saudi commitments, aligned alliances, positive developments).
+const LOW_TERMS=['opportunity','partnership','cooperation','green hydrogen','blue carbon','vision 2030','agreement signed','achievement','on track','historical responsibility','cbdr'];
 const CAT_RULES=[
-  ['Negotiation',['unfccc','cop29','cop30','cop31','cop32','negotiation','negotiators','global stocktake','ndc','ndcs','bonn','sb62','sb64','paris agreement']],
-  ['Finance',['climate finance','loss and damage','fund','funding','world bank','imf','ncqg','investment','billion','trillion']],
-  ['Policy',['regulation','directive','law','legislation','policy','cbam','tariff','emissions trading','ets']],
-  ['Alliance',['alliance','coalition','bloc','aosis','g77','arab group','african group','high ambition']],
-  ['Energy & markets',['oil demand','oil price','opec','lng','gas supply','energy security','iea','oil','gas']],
-  ['Strategic',['saudi','gcc','vision 2030','neom','aramco','uae','qatar']],
+  ['Negotiation',['unfccc','cop29','cop30','cop31','cop32','negotiation','negotiators','negotiating text','global stocktake','gst','ndc','ndcs','bonn','sb62','sb64','paris agreement']],
+  ['Policy',['cbam','carbon border','carbon tax','regulation','directive','legislation','law','emissions trading','eu ets','methane regulation','policy']],
+  ['Finance',['climate finance','loss and damage','green climate fund','gcf','world bank','imf','ncqg','fund','funding','pledge']],
+  ['Alliance',['alliance','coalition','bloc','aosis','g77','lmdc','arab group','african group','high ambition','joint statement','declaration']],
+  ['Narrative',['ipcc','iea','unep','report','scenario','outlook','study','assessment','peak oil demand']],
+  ['Strategic',['saudi','gcc','vision 2030','opec','aramco','petrochemical','petrochemicals']],
 ];
+const TAXONOMY_CATS=['Narrative','Policy','Negotiation','Finance','Alliance','Strategic'];
 const classify=(title,desc)=>{
   const text=title+' '+desc;
   const rel=findTerms(text,RELEVANCE_TERMS);
-  const hi=findTerms(text,HIGH_TERMS);
-  const lo=findTerms(text,LOW_TERMS);
-  const risk=hi.length?'High':lo.length?'Low':'Unrated';
-  let category='General';
+  const sec=findTerms(text,OUT_OF_SCOPE_TERMS);
+  const anchored=findTerms(text,POLICY_ANCHORS).length>0;
+  const outOfScope=sec.length>0&&!anchored;
+  const hi=findTerms(text,HIGH_TERMS),me=findTerms(text,MEDIUM_TERMS),lo=findTerms(text,LOW_TERMS);
+  const risk=hi.length?'High':me.length?'Medium':lo.length?'Low':'Unrated';
+  let category='Other';
   for(const[c,ts]of CAT_RULES){if(findTerms(text,ts).length){category=c;break;}}
-  return{relevant:rel.length>0,relTerms:rel.slice(0,6),risk,riskTerms:risk==='High'?hi:risk==='Low'?lo:[],category};
+  return{relevant:rel.length>0&&!outOfScope,outOfScope,secTerms:sec,relTerms:rel.slice(0,6),risk,riskTerms:risk==='High'?hi:risk==='Medium'?me:risk==='Low'?lo:[],category};
 };
 
 /* ── THEMES (tracked across scans, shown as raw counts) ───── */
@@ -326,9 +339,20 @@ Rules:
 
 async function aiTriage(cfg,signals){
   const items=signals.map(s=>({id:s.id,source:s.source,date:s.date?s.date.toISOString().slice(0,10):'unknown',title:s.title,text:s.summary.slice(0,600)}));
-  const user=`Assess each item for relevance and risk to Saudi / Arab Group positions in climate negotiations.
-Return JSON: {"items":[{"id":"<id>","relevant":true|false,"risk":"High"|"Medium"|"Low","reason":"one sentence based only on the item","evidence":"exact short quote from the item that supports the reason"}]}
-Risk guide: High = could directly constrain oil and gas, trade or negotiating positions soon; Medium = relevant pressure or trend; Low = background, or an opportunity.
+  const user=`Classify each item using the Climate Radar signal taxonomy below.
+
+SCOPE: climate policy, UNFCCC/IPCC negotiations, climate narrative, climate finance, alliances and coalitions, and Saudi / Arab Group strategic positioning in climate fora.
+OUT OF SCOPE (set "relevant": false): security, military or terrorism events (e.g. drone or missile attacks on oil facilities), accidents, crime, oil or gas price and market moves, and general business or political news, UNLESS the item itself describes a direct climate-policy or negotiation consequence.
+
+RISK (to Saudi / Arab Group negotiating positions or economic interests in climate policy):
+- High: immediate or near-term strategic threat. Binding or near-binding language in major international texts; policy with direct trade or fiscal impact (e.g. CBAM expansion, carbon taxes); narrative shifts that reduce negotiating space (e.g. fossil fuel phase-out); coalitions that isolate Arab positions.
+- Medium: developing threat or opportunity to monitor. Proposals at early or consultation stage; narrative trends gaining ground; finance mechanisms under design; potential alliance openings.
+- Low: informational or favorable. Third-party validation of Saudi sustainability commitments; alliance positions aligned with the Arab Group; neutral or positive policy developments.
+Physical disruption to oil and gas supply is NOT a climate-policy risk by itself.
+
+CATEGORY (one of): Narrative (language shifts in major reports such as IPCC, IEA, UNEP), Policy (regulation with trade or compliance impact), Negotiation (UNFCCC texts, drafts, sessions), Finance (pledges, fund governance, MDBs), Alliance (blocs, coalitions, joint positions), Strategic (Saudi / Arab strategic positioning, OPEC+ context).
+
+Return JSON: {"items":[{"id":"<id>","relevant":true|false,"risk":"High"|"Medium"|"Low","category":"Narrative"|"Policy"|"Negotiation"|"Finance"|"Alliance"|"Strategic","reason":"one sentence based only on the item; if out of scope, say why","evidence":"exact short quote from the item that supports the reason"}]}
 Items:
 ${JSON.stringify(items)}`;
   const res=await deepseekChat(cfg,[{role:'system',content:SYSTEM_PROMPT},{role:'user',content:user}],{json:true,maxTokens:4000});
@@ -337,7 +361,7 @@ ${JSON.stringify(items)}`;
   (out.items||[]).forEach(x=>{
     const s=signals.find(z=>String(z.id)===String(x.id));if(!s)return;
     const risk=['High','Medium','Low'].includes(x.risk)?x.risk:null;
-    byId[s.id]={relevant:x.relevant!==false,risk,reason:String(x.reason||''),evidence:String(x.evidence||''),verified:quoteFound(x.evidence,s.title+' '+s.summary),model:res.model,at:new Date().toISOString()};
+    byId[s.id]={relevant:x.relevant!==false,risk:x.relevant===false?null:risk,category:TAXONOMY_CATS.includes(x.category)?x.category:null,reason:String(x.reason||''),evidence:String(x.evidence||''),verified:quoteFound(x.evidence,s.title+' '+s.summary),model:res.model,at:new Date().toISOString()};
   });
   return byId;
 }
@@ -595,16 +619,20 @@ function App(){
 
   const kwHits=s=>findTerms(s.title+' '+s.summary,keywords);
   const effRisk=s=>s.ai?.risk||s.risk;
-  const pool=useMemo(()=>signals.filter(s=>s.relevant||kwHits(s).length>0),[signals,keywords]);
+  const effCat=s=>s.ai?.category||s.category;
+  const[showOOS,setShowOOS]=useState(false);
+  const isOOS=s=>s.outOfScope||(s.ai&&s.ai.relevant===false);
+  const pool=useMemo(()=>signals.filter(s=>s.relevant||kwHits(s).length>0||(showOOS&&s.outOfScope)),[signals,keywords,showOOS]);
   const watchMatches=pool.filter(s=>kwHits(s).length>0).length;
   const visible=useMemo(()=>pool.filter(s=>
-    (s.ai?s.ai.relevant!==false:true)&&
-    (category==='All'||s.category===category)&&
+    (showOOS||!s.ai||s.ai.relevant!==false)&&
+    (category==='All'||effCat(s)===category)&&
     (days===0||s.date===null||daysOld(s.date)<=days)&&
     (!watchOnly||kwHits(s).length>0)&&
     (!search||(s.title+' '+s.summary).toLowerCase().includes(search.toLowerCase()))
-  ).sort((a,b)=>RISK_ORDER[effRisk(a)]-RISK_ORDER[effRisk(b)]||((b.date?.getTime()||0)-(a.date?.getTime()||0))),[pool,category,days,watchOnly,search,keywords]);
+  ).sort((a,b)=>RISK_ORDER[effRisk(a)]-RISK_ORDER[effRisk(b)]||((b.date?.getTime()||0)-(a.date?.getTime()||0))),[pool,category,days,watchOnly,search,keywords,showOOS]);
   const aiDismissed=signals.filter(s=>s.ai&&s.ai.relevant===false).length;
+  const oosCount=signals.filter(s=>s.outOfScope||(s.ai&&s.ai.relevant===false)).length;
   const counts={High:0,Medium:0,Low:0,Unrated:0};visible.forEach(s=>counts[effRisk(s)]++);
 
   const runScan=async()=>{
@@ -708,7 +736,7 @@ function App(){
 
   const okSources=scan?scan.sources.filter(s=>s.ok).length:0;
   const status=scanning?{c:'var(--ai)',t:progress}:!scan?{c:'var(--faint)',t:'Not scanned yet'}:okSources===0?{c:'var(--high)',t:'Scan failed: no source responded'}:{c:okSources<scan.sources.length?'var(--med)':'var(--low)',t:'Live data · '+okSources+'/'+scan.sources.length+' sources · '+scan.at.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
-  const categories=['All',...CAT_RULES.map(c=>c[0]),'General'];
+  const categories=['All',...TAXONOMY_CATS,'Other'];
 
   return(
   <div className="app">
@@ -770,13 +798,14 @@ function App(){
         {tab==='signals'&&(<>
           <div className="toolbar">
             <input className="input" style={{flex:1,minWidth:160}} value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search signals"/>
-            <select className="input" value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(c=><option key={c}>{c==='All'?'All categories':c}</option>)}</select>
+            <select className="input" value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(c=><option key={c} value={c}>{c==='All'?'All categories':c}</option>)}</select>
             <select className="input" value={days} onChange={e=>setDays(+e.target.value)}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option><option value={0}>Any date</option></select>
             <label className="toggle"><input type="checkbox" checked={watchOnly} onChange={e=>setWatchOnly(e.target.checked)}/> Watchlist matches only</label>
+            {oosCount>0&&<label className="toggle" title="Security, military, market and other stories outside the climate policy and negotiation scope"><input type="checkbox" checked={showOOS} onChange={e=>setShowOOS(e.target.checked)}/> Show {oosCount} out of scope</label>}
             {aiReady&&pool.length>0&&<button className="btn ai sm" onClick={runTriage} disabled={!!aiBusy||!visible.some(s=>!s.ai)} title="DeepSeek reviews up to 25 shown items that have not been checked yet">{aiBusy==='triage'?<span><span className="spin"/> Checking…</span>:'AI check top 25'}</button>}
           </div>
           <div className="content">
-            {scan&&<div className="summary-line">Showing {visible.length} of {pool.length} signals. Risk levels follow fixed criteria written into the code: {scan.ai?'the DeepSeek AI module applied them to '+scan.ai.reviewed+' articles in this scan (marked AI); the rest use coded keyword rules.':'coded keyword rules were used, as the DeepSeek AI module was not used in this scan.'} Criteria: <a href="https://github.com/NaifAlsalem/ClimateRadar" target="_blank" rel="noopener noreferrer">project page on GitHub</a> or contact Dr. Naif Alsalem.{aiDismissed?' '+aiDismissed+' hidden as not relevant by AI.':''}</div>}
+            {scan&&<div className="summary-line">Showing {visible.length} of {pool.length} signals. Risk levels follow fixed criteria written into the code: {scan.ai?'the DeepSeek AI module applied them to '+scan.ai.reviewed+' articles in this scan (marked AI); the rest use coded keyword rules.':'coded keyword rules were used, as the DeepSeek AI module was not used in this scan.'} Criteria: <a href="https://github.com/NaifAlsalem/ClimateRadar" target="_blank" rel="noopener noreferrer">project page on GitHub</a> or contact Dr. Naif Alsalem.{oosCount&&!showOOS?' '+oosCount+' hidden as out of scope (security, markets, other non-policy news).':''}</div>}
             {!pool.length&&!scanning&&(
               <div className="empty">{scan?<>No source returned relevant items.<br/>Free public relays may be down, or all source groups are switched off. Try again in a minute.</>:<>Press <b>Run scan</b> to fetch the latest news from the sources you have switched on.</>}</div>)}
             {pool.length>0&&!visible.length&&<div className="empty">No signals match these filters. Try "Any date" or clear the search.</div>}
@@ -784,11 +813,11 @@ function App(){
               const r=effRisk(s);const hits=kwHits(s);
               return(
                 <div key={s.id} className={'card'+(sel?.id===s.id?' on':'')} style={{borderLeftColor:RISK_COLOR[r]}} onClick={()=>setSel(sel?.id===s.id?null:s)}>
-                  <div className="card-top"><h3>{s.title}</h3><RiskBadge risk={r} ai={!!s.ai?.risk}/></div>
+                  <div className="card-top"><h3>{s.title}</h3>{isOOS(s)?<span className="badge" style={{color:'var(--faint)',borderColor:'var(--line2)'}}>OUT OF SCOPE</span>:<RiskBadge risk={r} ai={!!s.ai?.risk}/>}</div>
                   <div className="why">
                     {s.ai?.reason?<>AI: {s.ai.reason}</>:s.riskTerms.length?<>Flagged for: {s.riskTerms.join(', ')}</>:<>Not rated: no risk words found{aiReady?'. DeepSeek has not assessed it yet.':'. Set up DeepSeek to rate it.'}</>}
                   </div>
-                  <div className="meta"><span>{s.source}</span><span>{fmtDate(s.date)}</span><span>{s.category}</span>{hits.length>0&&<span style={{color:'var(--accent)'}}>Watchlist: {hits.join(', ')}</span>}</div>
+                  <div className="meta"><span>{s.source}</span><span>{fmtDate(s.date)}</span><span>{effCat(s)}</span>{hits.length>0&&<span style={{color:'var(--accent)'}}>Watchlist: {hits.join(', ')}</span>}</div>
                 </div>);
             })}
           </div>
