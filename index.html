@@ -12,19 +12,19 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#020b0a;--panel:rgba(0,12,9,.75);--line:rgba(0,200,120,.14);--line2:rgba(0,200,120,.28);
-  --text:#d4eadf;--muted:rgba(180,220,200,.62);--faint:rgba(180,220,200,.4);
+  --bg:#020b0a;--panel:#081d16;--line:rgba(0,220,130,.38);--line2:rgba(0,230,140,.62);
+  --text:#d4eadf;--muted:#c3d8ce;--faint:#a3bbb0;
   --accent:#00e87a;--high:#ff5252;--med:#ffb020;--low:#00c878;--ai:#7cb8ff;
   --header:rgba(1,8,7,.97);--input:rgba(0,30,20,.5);--hover:rgba(0,200,120,.07);--btn:rgba(0,200,120,.06);--btn-hover:rgba(0,200,120,.14);
-  --drawer:#030f0c;--modal:#04130f;--scroll:#0d3326;--warn-text:#ffd27a;--err-text:#ff9c9c;--side-glow:rgba(0,50,28,.35);--radar:0,200,140;
+  --drawer:#030f0c;--modal:#04130f;--scroll:#0d3326;--warn-text:#ffd27a;--err-text:#ff9c9c;--side-glow:rgba(0,50,28,.35);--shadow:0 1px 0 rgba(0,0,0,.4);--radar:0,230,140;--gold:#e0b84a;
   color-scheme:dark;
 }
 [data-theme="light"]{
-  --bg:#f4f7f5;--panel:#ffffff;--line:rgba(0,90,60,.14);--line2:rgba(0,90,60,.3);
-  --text:#12261d;--muted:#3e5a4d;--faint:#647d71;
-  --accent:#00804f;--high:#c62828;--med:#a15c00;--low:#1b7f52;--ai:#2a62c4;
+  --bg:#e9f0ec;--panel:#ffffff;--line:rgba(0,90,60,.32);--line2:rgba(0,90,60,.55);
+  --text:#12261d;--muted:#344d41;--faint:#4f665b;
+  --accent:#006e44;--high:#b71c1c;--med:#8a4f00;--low:#166a45;--ai:#2a62c4;
   --header:#ffffff;--input:#ffffff;--hover:rgba(0,128,79,.06);--btn:rgba(0,128,79,.05);--btn-hover:rgba(0,128,79,.12);
-  --drawer:#ffffff;--modal:#ffffff;--scroll:#b9cfc4;--warn-text:#7a4a00;--err-text:#a31515;--side-glow:rgba(0,128,79,.07);--radar:0,120,80;
+  --drawer:#ffffff;--modal:#ffffff;--scroll:#b9cfc4;--warn-text:#7a4a00;--err-text:#a31515;--side-glow:rgba(0,128,79,.07);--shadow:0 1px 3px rgba(0,40,25,.12);--radar:0,110,70;--gold:#7a5a08;
   color-scheme:light;
 }
 html,body,#root{height:100%}
@@ -33,13 +33,17 @@ a{color:var(--accent)}
 button{font:inherit;cursor:pointer}
 button:disabled{opacity:.45;cursor:not-allowed}
 input,select{font:inherit;color:var(--text)}
+input::placeholder{color:var(--faint);opacity:1}
+select option{background:var(--modal);color:var(--text)}
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:3px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
 
 .app{height:100vh;display:flex;flex-direction:column}
-.header{display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--header)}
-.brand{font-family:Orbitron,sans-serif;font-weight:900;font-size:20px;letter-spacing:3px;color:var(--accent)}
+.header{display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:2px solid var(--line);background:var(--header)}
+.brand{font-family:Orbitron,sans-serif;font-weight:900;font-size:28px;letter-spacing:2px;color:var(--accent);line-height:1.15}
+.sub.gold{color:var(--gold);font-size:16px;font-weight:600;margin-top:2px}
+.sub.gold a{color:var(--gold)}
 .sub{font-size:12px;color:var(--faint)}
 .spacer{flex:1}
 .wl-note{font-size:12px;color:var(--faint);margin-top:6px;line-height:1.45}
@@ -54,17 +58,17 @@ input,select{font:inherit;color:var(--text)}
 .btn.sm{padding:4px 10px;font-size:12px}
 
 .body{flex:1;display:flex;min-height:0}
-.side{width:300px;flex-shrink:0;border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px;overflow-y:auto;background:radial-gradient(ellipse at top,var(--side-glow),transparent 70%)}
+.side{width:300px;flex-shrink:0;border-right:2px solid var(--line);padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px;overflow-y:auto;background:radial-gradient(ellipse at top,var(--side-glow),transparent 70%)}
 .main{flex:1;display:flex;flex-direction:column;min-width:0}
 .counts{display:flex;gap:8px;width:100%}
-.count{flex:1;text-align:center;padding:8px 4px;border-radius:6px;border:1px solid var(--line)}
+.count{flex:1;text-align:center;padding:8px 4px;border-radius:6px;border:1.5px solid var(--line);background:var(--panel)}
 .count b{display:block;font-family:Orbitron,sans-serif;font-size:22px}
 .count span{font-size:11px;color:var(--muted)}
 .note{font-size:12px;color:var(--faint);line-height:1.5}
-.box{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--panel)}
-.box h4{font-size:11px;letter-spacing:1.5px;color:var(--faint);font-weight:600;margin-bottom:6px;text-transform:uppercase}
+.box{width:100%;border:1.5px solid var(--line);box-shadow:var(--shadow);border-radius:6px;padding:10px 12px;background:var(--panel)}
+.box h4{font-size:12px;letter-spacing:1.5px;color:var(--accent);font-weight:600;margin-bottom:6px;text-transform:uppercase}
 
-.tabs{display:flex;gap:4px;padding:0 20px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;padding:0 20px;border-bottom:2px solid var(--line)}
 .tab{padding:11px 14px;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-size:14px}
 .tab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 20px;border-bottom:1px solid var(--line)}
@@ -74,7 +78,7 @@ input,select{font:inherit;color:var(--text)}
 .content{flex:1;overflow-y:auto;padding:14px 20px}
 .summary-line{font-size:12px;color:var(--faint);margin-bottom:10px}
 
-.card{padding:12px 14px;margin-bottom:8px;border:1px solid var(--line);border-left:3px solid var(--low);border-radius:6px;background:var(--panel);cursor:pointer}
+.card{padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);box-shadow:var(--shadow);border-left:4px solid var(--low);border-radius:6px;background:var(--panel);cursor:pointer}
 .card:hover,.card.on{background:var(--hover);border-color:var(--line2)}
 .card-top{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
 .card h3{font-size:14px;font-weight:600;line-height:1.4}
@@ -84,10 +88,10 @@ input,select{font:inherit;color:var(--text)}
 .chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;border:1px solid var(--line2);color:var(--muted);margin:2px 3px 0 0}
 .chip.x{cursor:pointer}
 
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--drawer);border-left:1px solid var(--line2);z-index:50;overflow-y:auto;padding:20px;box-shadow:-10px 0 30px rgba(0,0,0,.5)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--drawer);border-left:2px solid var(--line2);z-index:50;overflow-y:auto;padding:20px;box-shadow:-10px 0 30px rgba(0,0,0,.5)}
 .drawer h2{font-size:16px;line-height:1.45;margin:8px 0 10px}
 .section{margin-top:14px}
-.section h4{font-size:11px;letter-spacing:1.5px;color:var(--faint);font-weight:600;margin-bottom:6px;text-transform:uppercase}
+.section h4{font-size:12px;letter-spacing:1.5px;color:var(--accent);font-weight:600;margin-bottom:6px;text-transform:uppercase}
 .ai-box{border:1px solid var(--ai);background:transparent;border-radius:6px;padding:12px}
 .warn{border:1px solid rgba(255,176,32,.4);background:rgba(255,176,32,.08);color:var(--warn-text);border-radius:6px;padding:8px 10px;font-size:12px}
 .err{border:1px solid rgba(255,82,82,.4);background:rgba(255,82,82,.08);color:var(--err-text);border-radius:6px;padding:8px 10px;font-size:12px}
@@ -109,7 +113,7 @@ table.t th{font-size:11px;color:var(--faint);font-weight:600;letter-spacing:1px;
   .side{width:100%;border-right:none;border-bottom:1px solid var(--line)}
   .header{flex-wrap:wrap}
   .content{overflow:visible}
-  .radar-wrap canvas{width:140px!important;height:140px!important}
+  .radar-wrap canvas{width:200px!important;height:200px!important}
 }
 </style>
 </head>
@@ -128,9 +132,9 @@ async function sha256(s){
 }
 
 /* ── HELPERS ─────────────────────────────────────────────── */
-const RISK_COLOR={High:'var(--high)',Medium:'var(--med)',Low:'var(--low)'};
-const RISK_HEX={High:'#ff5252',Medium:'#ffb020',Low:'#00c878'};
-const RISK_ORDER={High:0,Medium:1,Low:2};
+const RISK_COLOR={High:'var(--high)',Medium:'var(--med)',Low:'var(--low)',Unrated:'var(--faint)'};
+const RISK_HEX={High:'#ff5252',Medium:'#ffb020',Low:'#00c878',Unrated:'#a3bbb0'};
+const RISK_ORDER={High:0,Medium:1,Low:2,Unrated:3};
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 // Whole-word / phrase regex, case-insensitive. Avoids "law" matching "flaw" or "fund" matching "fundamental".
 const termRe=t=>new RegExp('(^|[^a-z0-9])'+esc(t.toLowerCase())+'(?=$|[^a-z0-9])','i');
@@ -167,7 +171,7 @@ const classify=(title,desc)=>{
   const rel=findTerms(text,RELEVANCE_TERMS);
   const hi=findTerms(text,HIGH_TERMS);
   const lo=findTerms(text,LOW_TERMS);
-  const risk=hi.length?'High':lo.length?'Low':'Medium';
+  const risk=hi.length?'High':lo.length?'Low':'Unrated';
   let category='General';
   for(const[c,ts]of CAT_RULES){if(findTerms(text,ts).length){category=c;break;}}
   return{relevant:rel.length>0,relTerms:rel.slice(0,6),risk,riskTerms:risk==='High'?hi:risk==='Low'?lo:[],category};
@@ -192,17 +196,46 @@ const themeCounts=signals=>{
 };
 
 /* ── SOURCES ─────────────────────────────────────────────── */
-const RSS_SOURCES=[
-  {name:'Carbon Brief',url:'https://www.carbonbrief.org/feed/'},
-  {name:'Climate Home News',url:'https://www.climatechangenews.com/feed/'},
-  {name:'Guardian Climate',url:'https://www.theguardian.com/environment/climate-crisis/rss'},
-  {name:'BBC Science & Environment',url:'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'},
-  {name:'UN News – Climate',url:'https://news.un.org/feed/subscribe/en/news/topic/climate-change/feed/rss.xml'},
-  {name:'Yale E360',url:'https://e360.yale.edu/feed'},
-  {name:'DeSmog',url:'https://www.desmog.com/feed/'},
-  {name:'CleanTechnica',url:'https://cleantechnica.com/feed/'},
-  {name:'E&E News',url:'https://www.eenews.net/rss/feed'},
+const GN=q=>'https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:30d')+'&hl=en-US&gl=US&ceid=US:en';
+const SOURCE_GROUPS=[
+  {id:'climate',label:'Climate news',feeds:[
+    {name:'Carbon Brief',url:'https://www.carbonbrief.org/feed/'},
+    {name:'Climate Home News',url:'https://www.climatechangenews.com/feed/'},
+    {name:'Guardian Climate',url:'https://www.theguardian.com/environment/climate-crisis/rss'},
+    {name:'BBC Science & Environment',url:'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'},
+    {name:'Yale E360',url:'https://e360.yale.edu/feed'},
+    {name:'Inside Climate News',url:'https://insideclimatenews.org/feed/'},
+    {name:'Grist',url:'https://grist.org/feed/'},
+    {name:'Mongabay',url:'https://news.mongabay.com/feed/'},
+    {name:'DeSmog',url:'https://www.desmog.com/feed/'},
+    {name:'CleanTechnica',url:'https://cleantechnica.com/feed/'},
+    {name:'E&E News',url:'https://www.eenews.net/rss/feed'},
+  ]},
+  {id:'official',label:'UN and negotiations',feeds:[
+    {name:'UN News – Climate',url:'https://news.un.org/feed/subscribe/en/news/topic/climate-change/feed/rss.xml'},
+    {name:'IISD Earth Negotiations Bulletin',url:'https://enb.iisd.org/rss.xml'},
+  ]},
+  {id:'energy',label:'Oil, gas and energy markets',feeds:[
+    {name:'OilPrice.com',url:'https://oilprice.com/rss/main'},
+    {name:'Rigzone',url:'https://www.rigzone.com/news/rss/rigzone_latest.aspx'},
+  ]},
+  {id:'region',label:'Gulf and Middle East',feeds:[
+    {name:'Arab News',url:'https://www.arabnews.com/rss'},
+    {name:'The National (UAE)',url:'https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml'},
+    {name:'Al Jazeera',url:'https://www.aljazeera.com/xml/rss/all.xml'},
+  ]},
+  {id:'search',label:'Google News searches (all outlets)',feeds:[
+    {name:'Search: UNFCCC / COP',url:GN('UNFCCC OR "COP31" OR "COP32" OR "climate negotiations"')},
+    {name:'Search: CBAM / carbon border',url:GN('CBAM OR "carbon border adjustment"')},
+    {name:'Search: fossil fuel transition',url:GN('"transition away from fossil fuels" OR "fossil fuel phase-out" OR "fossil fuel phase out"')},
+    {name:'Search: IPCC',url:GN('IPCC climate report')},
+    {name:'Search: Saudi / GCC climate',url:GN('(Saudi OR GCC OR "Arab Group") (climate OR emissions OR "net zero")')},
+    {name:'Search: OPEC and climate policy',url:GN('OPEC (climate OR "energy transition" OR "oil demand")')},
+    {name:'Search: methane rules',url:GN('methane regulation oil gas')},
+  ]},
 ];
+const ALL_GROUPS=SOURCE_GROUPS.map(g=>g.id);
+const runPool=async(tasks,limit)=>{const out=new Array(tasks.length);let i=0;await Promise.all(Array.from({length:Math.min(limit,tasks.length)},async()=>{while(i<tasks.length){const k=i++;out[k]=await tasks[k]();}}));return out;};
 
 const withTimeout=async(fn,ms)=>{
   const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),ms);
@@ -215,28 +248,40 @@ const parseXML=xml=>{
     description:(el.querySelector('description,summary,content')?.textContent||''),
     link:el.querySelector('link')?.textContent?.trim()||el.querySelector('link')?.getAttribute('href')||'',
     pubDate:el.querySelector('pubDate,published,updated')?.textContent||'',
+    outlet:(el.querySelector('source')?.textContent||'').trim(),
   }));
 };
 // Public CORS relays. They are free third-party services and can be slow or down.
 // A small proxy of your own (see docs/PLATFORM_OPTIONS.md) is more reliable.
 const PROXIES=[
   {name:'allorigins',run:async(u,signal)=>{const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u),{signal});if(!r.ok)throw new Error('HTTP '+r.status);return parseXML(await r.text());}},
+  {name:'allorigins-json',run:async(u,signal)=>{const r=await fetch('https://api.allorigins.win/get?url='+encodeURIComponent(u),{signal});if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();return parseXML(d.contents||'');}},
   {name:'rss2json',run:async(u,signal)=>{const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u),{signal});const d=await r.json();if(d.status!=='ok')throw new Error(d.message||'failed');return d.items.map(i=>({title:i.title,description:i.description||i.content||'',link:i.link,pubDate:i.pubDate}));}},
   {name:'codetabs',run:async(u,signal)=>{const r=await fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u),{signal});if(!r.ok)throw new Error('HTTP '+r.status);return parseXML(await r.text());}},
+  {name:'corsproxy',run:async(u,signal)=>{const r=await fetch('https://corsproxy.io/?url='+encodeURIComponent(u),{signal});if(!r.ok)throw new Error('HTTP '+r.status);return parseXML(await r.text());}},
 ];
-const fetchFeed=async src=>{
-  let lastErr='';
-  for(const p of PROXIES){
+const errText=e=>e.name==='AbortError'?'timed out':/networkerror|failed to fetch|load failed/i.test(e.message||'')?'blocked or offline':(e.message||'failed');
+// Your own proxy (proxy/deepseek-worker.js, /feed route) is tried first when set. It is the reliable option.
+// Otherwise the free relays are tried in a rotating order so they are not all hit at once.
+let rot=0;
+const fetchFeed=async(src,feedProxy)=>{
+  const tries=[];
+  if(feedProxy)tries.push({name:'your proxy',run:async(u,signal)=>{const r=await fetch(feedProxy.replace(/\/+$/,'')+'/feed?url='+encodeURIComponent(u),{signal});if(!r.ok)throw new Error('HTTP '+r.status);return parseXML(await r.text());}});
+  const start=(rot++)%PROXIES.length;
+  for(let i=0;i<PROXIES.length;i++)tries.push(PROXIES[(start+i)%PROXIES.length]);
+  const errs=[];
+  for(const p of tries){
     try{
-      const items=await withTimeout(sig=>p.run(src.url,sig),9000);
+      const items=await withTimeout(sig=>p.run(src.url,sig),10000);
       if(items&&items.length)return{ok:true,items,via:p.name};
-      lastErr='empty feed';
-    }catch(e){lastErr=e.name==='AbortError'?'timed out':(e.message||'failed');}
+      errs.push(p.name+': empty');
+    }catch(e){errs.push(p.name+': '+errText(e));}
   }
-  return{ok:false,items:[],error:lastErr};
+  return{ok:false,items:[],error:'All relays failed ('+errs.join('; ')+')'};
 };
 
 /* ── DEEPSEEK ────────────────────────────────────────────── */
+const AI_SCAN_MAX=120; // most recent relevant articles sent to DeepSeek per scan
 const AI_DEFAULTS={base:'https://api.deepseek.com',model:'deepseek-flash',key:'',remember:false};
 const loadAI=()=>({...AI_DEFAULTS,...store.get('cr_ai',{})});
 async function deepseekChat(cfg,messages,{json=false,maxTokens=1500,timeoutMs=90000}={}){
@@ -258,6 +303,8 @@ async function deepseekChat(cfg,messages,{json=false,maxTokens=1500,timeoutMs=90
     const hint={400:'Bad request format.',401:'The API key was rejected. Check it in AI settings.',402:'The DeepSeek account has insufficient balance.',422:'Invalid parameters (check the model name).',429:'Rate limit reached. Wait a moment and retry.',500:'DeepSeek server error. Retry shortly.',503:'DeepSeek is overloaded. Retry shortly.'}[r.status]||'';
     throw new Error('DeepSeek error '+r.status+': '+hint+' '+(msg||''));
   }
+  const u=data?.usage||{};
+  window.dispatchEvent(new CustomEvent('cr-ai-usage',{detail:{tokens:(u.total_tokens||((u.prompt_tokens||0)+(u.completion_tokens||0))),at:new Date()}}));
   const content=data?.choices?.[0]?.message?.content||'';
   if(!content.trim())throw new Error('DeepSeek returned an empty answer.');
   return{content,usage:data.usage,model:data.model||cfg.model};
@@ -346,60 +393,122 @@ const searchDecisions=(query,body,topic)=>{
 };
 
 /* ── RADAR (visual summary of the signals currently shown) ── */
-const Radar=({signals,size=220})=>{
+const Radar=({signals,size=264})=>{
   const ref=useRef(null);const live=useRef(signals);
   useEffect(()=>{live.current=signals;},[signals]);
   useEffect(()=>{
     const c=ref.current;if(!c)return;const ctx=c.getContext('2d');
+    const dpr=Math.max(1,window.devicePixelRatio||1);c.width=size*dpr;c.height=size*dpr;ctx.scale(dpr,dpr);
     const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let ang=0,raf;const GA=2.39996;const rMap={High:.32,Medium:.6,Low:.85};
+    let ang=0,raf;const GA=2.39996;const rMap={High:.3,Medium:.58,Low:.83,Unrated:.95};
     const draw=()=>{
       const RC=getComputedStyle(document.documentElement).getPropertyValue('--radar').trim()||'0,200,140';
-      const W=c.width,cx=W/2,cy=W/2,R=W/2-6;ctx.clearRect(0,0,W,W);
-      [.33,.66,1].forEach(r=>{ctx.beginPath();ctx.arc(cx,cy,R*r,0,Math.PI*2);ctx.strokeStyle='rgba('+RC+','+(r===1?.35:.15)+')';ctx.lineWidth=1;ctx.stroke();});
-      if(!reduce){for(let i=0;i<50;i++){const sa=ang-i*Math.PI/90;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,sa,sa+Math.PI/90);ctx.fillStyle='rgba('+RC+','+(1-i/50)*.18+')';ctx.fill();}}
+      const W=size,cx=W/2,cy=W/2,R=W/2-4;ctx.clearRect(0,0,W,W);
+      // faint fill so the dish reads on light and dark backgrounds
+      ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle='rgba('+RC+',.06)';ctx.fill();
+      // cross hairs
+      ctx.strokeStyle='rgba('+RC+',.3)';ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.moveTo(cx-R,cy);ctx.lineTo(cx+R,cy);ctx.moveTo(cx,cy-R);ctx.lineTo(cx,cy+R);ctx.stroke();
+      // rings: inner rings 2px, outer ring 3.5px
+      [.3,.58,.83].forEach(r=>{ctx.beginPath();ctx.arc(cx,cy,R*r,0,Math.PI*2);ctx.strokeStyle='rgba('+RC+',.55)';ctx.lineWidth=2;ctx.stroke();});
+      ctx.beginPath();ctx.arc(cx,cy,R-1.5,0,Math.PI*2);ctx.strokeStyle='rgba('+RC+',.95)';ctx.lineWidth=3.5;ctx.stroke();
+      if(!reduce){
+        // sweep trail
+        for(let i=0;i<60;i++){const sa=ang-i*Math.PI/90;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R-3,sa,sa+Math.PI/90+.004);ctx.fillStyle='rgba('+RC+','+(1-i/60)*.32+')';ctx.fill();}
+        // sweeping arm
+        ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(ang+Math.PI/90)*(R-3),cy+Math.sin(ang+Math.PI/90)*(R-3));
+        ctx.strokeStyle='rgba('+RC+',1)';ctx.lineWidth=3.5;ctx.lineCap='round';ctx.stroke();
+      }
       live.current.forEach((s,i)=>{
-        const a=(i*GA)%(Math.PI*2),r=rMap[s.risk]||.6;
-        const col=s.risk==='High'?'255,82,82':s.risk==='Medium'?'255,176,32':'0,200,120';
-        ctx.beginPath();ctx.arc(cx+Math.cos(a)*R*r,cy+Math.sin(a)*R*r,3.5,0,Math.PI*2);ctx.fillStyle='rgba('+col+',.95)';ctx.fill();
+        const a=(i*GA)%(Math.PI*2),r=rMap[s.risk]||.58;
+        const col=s.risk==='High'?'255,82,82':s.risk==='Medium'?'255,176,32':s.risk==='Low'?'0,200,120':'127,151,139';
+        ctx.beginPath();ctx.arc(cx+Math.cos(a)*R*r,cy+Math.sin(a)*R*r,5,0,Math.PI*2);ctx.fillStyle='rgba('+col+',1)';ctx.fill();
+        ctx.lineWidth=1.5;ctx.strokeStyle='rgba(0,0,0,.35)';ctx.stroke();
       });
+      // centre hub
+      ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.fillStyle='rgba('+RC+',1)';ctx.fill();
       ang=(ang+.015)%(Math.PI*2);if(!reduce)raf=requestAnimationFrame(draw);
     };
     draw();if(reduce){const id=setInterval(draw,1000);return()=>clearInterval(id);}
     return()=>cancelAnimationFrame(raf);
   },[]);
-  return <canvas ref={ref} width={size} height={size} style={{display:'block',borderRadius:'50%'}} aria-label="Radar of current signals: inner ring High, middle Medium, outer Low"/>;
+  return <canvas ref={ref} style={{display:'block',borderRadius:'50%',width:size,height:size,maxWidth:'100%'}} aria-label="Radar of current signals: inner ring High, then Medium, Low, and Unrated at the edge"/>;
 };
 
 /* ── PDF ─────────────────────────────────────────────────── */
 const makePDF=(signals,brief,meta)=>{
   const{jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
-  const W=doc.internal.pageSize.getWidth();let y=16;
-  const np=h=>{if(y+h>278){doc.addPage();y=16;}};
-  const txt=(s,x,size,color,bold,maxW)=>{doc.setFontSize(size);doc.setTextColor(...color);doc.setFont('helvetica',bold?'bold':'normal');const lines=doc.splitTextToSize(s,maxW||W-28);np(lines.length*size*.42+2);doc.text(lines,x,y);y+=lines.length*size*.42+2;};
-  txt('CLIMATE RADAR – Signal Report',14,16,[0,140,80],true);
-  txt('Generated '+new Date().toLocaleString('en-GB')+'  ·  Scan: '+(meta.scanAt?meta.scanAt.toLocaleString('en-GB'):'n/a')+'  ·  Sources responding: '+meta.sourcesOk,14,9,[90,90,90]);
-  txt('Risk levels are automated keyword flags unless marked "AI". AI output is generated by '+(meta.model||'DeepSeek')+' from the items listed and must be checked against the original sources.',14,8,[150,90,0]);
-  y+=3;
-  if(brief){
-    txt('AI BRIEF',14,11,[0,0,0],true);
-    if(brief.headline)txt(brief.headline,14,10,[20,20,20],false);
-    brief.developments.forEach(p=>txt('• '+p.point+(p.ids.length?'  [items '+p.ids.join(', ')+']':'  [no supporting item]'),16,9,[40,40,40],false,W-32));
-    if(brief.watch.length){txt('Watch',14,10,[0,0,0],true);brief.watch.forEach(p=>txt('• '+p.point+(p.ids.length?'  [items '+p.ids.join(', ')+']':''),16,9,[40,40,40],false,W-32));}
-    if(brief.gaps)txt('Limits: '+brief.gaps,14,8,[110,110,110],false);
-    y+=4;
-  }
-  txt('SIGNALS ('+signals.length+')',14,11,[0,0,0],true);
-  signals.forEach(s=>{
-    const r=s.ai?.risk||s.risk;const rc=r==='High'?[200,40,40]:r==='Medium'?[190,130,0]:[0,140,80];
-    np(20);
-    txt('['+s.id+'] '+s.title,14,10,[20,20,20],true);
-    txt((r||'').toUpperCase()+(s.ai?.risk?' (AI)':' (keyword flag)')+'  ·  '+s.category+'  ·  '+s.source+'  ·  '+fmtDate(s.date),16,8,rc);
-    if(s.ai?.reason)txt('AI: '+s.ai.reason,16,8,[60,60,140]);
-    else if(s.riskTerms.length)txt('Flagged for: '+s.riskTerms.join(', '),16,8,[100,100,100]);
-    if(s.link){doc.setFontSize(8);doc.setTextColor(0,90,200);np(5);doc.textWithLink(s.link.slice(0,95),16,y,{url:s.link});y+=6;}
+  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+  const TITLE='Climate Radar V2.4: Intel Report';
+  const M=14,TOP=32,BOTTOM=H-16,BW=W-2*M;const GOLD=[156,112,0];
+  const RISK_RGB={High:[198,40,40],Medium:[176,106,0],Low:[22,120,70],Unrated:[100,110,105]};
+  const RISK_BG={High:[253,236,236],Medium:[255,245,226],Low:[232,246,238],Unrated:[241,243,242]};
+  let y=TOP;
+  const np=h=>{if(y+h>BOTTOM){doc.addPage();y=TOP;}};
+
+  // Intro line and summary strip
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90,90,90);
+  doc.text('Generated '+new Date().toLocaleString('en-GB'),M,y);y+=5;
+  doc.setFontSize(7.5);doc.setTextColor(140,90,0);
+  const nAI=signals.filter(s=>s.ai?.risk).length,nKw=signals.length-nAI,pl=n=>n+' signal'+(n===1?'':'s');
+  const how=nAI===signals.length?'The DeepSeek AI module applied these criteria to the article text of every signal.':nAI===0?'Coded keyword rules were used for every signal (the DeepSeek AI module was not used).':'The DeepSeek AI module applied these criteria to the article text of '+pl(nAI)+'; coded keyword rules were used for the other '+nKw+'.';
+  const note=doc.splitTextToSize('Note: Risk levels follow fixed criteria written into Climate Radar\'s code. '+how+' Please check the original article before relying on a signal.',BW);
+  doc.text(note,M,y,{lineHeightFactor:1.45});y+=note.length*3.85;
+  const pre='For the full criteria, visit the project page on GitHub (';doc.text(pre,M,y);let lx=M+doc.getTextWidth(pre);
+  doc.setTextColor(0,90,200);doc.textWithLink('github.com/NaifAlsalem/ClimateRadar',lx,y,{url:'https://github.com/NaifAlsalem/ClimateRadar'});lx+=doc.getTextWidth('github.com/NaifAlsalem/ClimateRadar');
+  doc.setTextColor(140,90,0);doc.text(') or contact Dr. Naif Alsalem.',lx,y);y+=7;
+  const cnt={High:0,Medium:0,Low:0,Unrated:0};signals.forEach(s=>cnt[s.ai?.risk||s.risk]++);
+  const cells=[['Signals',signals.length,[0,110,70],[232,242,237]],['High',cnt.High,RISK_RGB.High,RISK_BG.High],['Medium',cnt.Medium,RISK_RGB.Medium,RISK_BG.Medium],['Low',cnt.Low,RISK_RGB.Low,RISK_BG.Low],['Unrated',cnt.Unrated,RISK_RGB.Unrated,RISK_BG.Unrated]];
+  const cw=(BW-4*3)/5;
+  cells.forEach(([l,n,fg,bg],i)=>{
+    const x=M+i*(cw+3);
+    doc.setFillColor(...bg);doc.setDrawColor(...fg);doc.setLineWidth(.3);doc.roundedRect(x,y,cw,14,1.5,1.5,'FD');
+    doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...fg);doc.text(String(n),x+cw/2,y+7,{align:'center'});
+    doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.text(l,x+cw/2,y+11.5,{align:'center'});
   });
-  doc.save('ClimateRadar_'+new Date().toISOString().slice(0,10)+'.pdf');
+  y+=21;
+
+  // One compact box per signal: title, flagged for, link
+  signals.forEach((s,i)=>{
+    const r=s.ai?.risk||s.risk;const fg=RISK_RGB[r]||RISK_RGB.Unrated,bg=RISK_BG[r]||RISK_BG.Unrated;
+    const flag=s.riskTerms.length?s.riskTerms.join(', '):s.ai?.risk?'rated '+r+' by DeepSeek':'no risk words (not rated)';
+    doc.setFont('helvetica','bold');doc.setFontSize(10);
+    const tl=doc.splitTextToSize((i+1)+'. '+s.title,BW-12);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);
+    const fl=doc.splitTextToSize('Flagged for: '+flag,BW-12);
+    // baselines: title at +5.5, each title line 4.4mm, each flag line 3.8mm, link line 3.8mm, 3mm bottom padding
+    const lastBase=5.5+(tl.length-1)*4.4+4.6+4.3+(fl.length-1)*3.8+(s.link?3.8:0);
+    const h=lastBase+3;
+    np(h+3);
+    doc.setFillColor(...bg);doc.setDrawColor(...fg);doc.setLineWidth(.35);doc.roundedRect(M,y,BW,h,1.8,1.8,'FD');
+    doc.setFillColor(...fg);doc.roundedRect(M,y,2.6,h,1.2,1.2,'F');
+    // risk tag on the right
+    doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(...fg);doc.text(r.toUpperCase(),W-M-3,y+4.6,{align:'right'});
+    let yy=y+5.5;
+    doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...fg);doc.text(tl,M+6,yy,{lineHeightFactor:1.25});yy+=(tl.length-1)*4.4+4.6;
+    doc.setFont('helvetica','bold');doc.setFontSize(7.5);{const dt=fmtDate(s.date),dw=doc.getTextWidth(dt)+4;doc.setFillColor(242,201,76);doc.roundedRect(M+6,yy-2.9,dw,3.9,1,1,'F');doc.setTextColor(40,30,0);doc.text(dt,M+8,yy);}yy+=4.3;doc.setTextColor(...fg);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(fl,M+6,yy,{lineHeightFactor:1.27});yy+=fl.length*3.8;
+    if(s.link){
+      doc.setTextColor(60,60,60);doc.text('Link: ',M+6,yy);
+      const lw=doc.getTextWidth('Link: ');doc.setTextColor(0,90,200);doc.setFont('helvetica','bold');doc.textWithLink('HERE',M+6+lw,yy,{url:s.link});
+    }
+    y+=h+2.5;
+  });
+
+  // Header with title and CONFIDENTIAL, and page numbers, on every page.
+  const pages=doc.internal.getNumberOfPages();
+  for(let p=1;p<=pages;p++){
+    doc.setPage(p);
+    doc.setFillColor(0,90,58);doc.rect(0,0,W,25,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(p===1?15:12);doc.setTextColor(255,255,255);doc.text(TITLE,M,14.5);
+    doc.setFillColor(198,40,40);doc.roundedRect(W-M-34,5,34,8,1.2,1.2,'F');
+    doc.setFontSize(8.5);doc.setTextColor(255,255,255);doc.text('CONFIDENTIAL',W-M-17,10.3,{align:'center'});
+    doc.setFillColor(224,184,74);doc.roundedRect(W-M-34,14.5,34,7,1.2,1.2,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(0,0,0);doc.text('Science Department',W-M-17,19.2,{align:'center'});
+    doc.setDrawColor(200,205,202);doc.setLineWidth(.3);doc.line(M,H-12,W-M,H-12);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110,110,110);
+    doc.text('Page '+p+' of '+pages,W/2,H-7,{align:'center'});
+  }
+  doc.save('ClimateRadar_Intel_'+new Date().toISOString().slice(0,10)+'.pdf');
 };
 
 /* ── SMALL COMPONENTS ────────────────────────────────────── */
@@ -461,7 +570,15 @@ function App(){
 
   const[theme,setTheme]=useState(()=>store.get('cr_theme',window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
   useEffect(()=>{document.documentElement.setAttribute('data-theme',theme);store.set('cr_theme',theme);},[theme]);
-  const[ai,setAi]=useState(loadAI);const[showAI,setShowAI]=useState(false);
+  const[groups,setGroups]=useState(()=>store.get('cr_groups',ALL_GROUPS));
+  useEffect(()=>{store.set('cr_groups',groups);},[groups]);
+  const[feedProxy,setFeedProxy]=useState(()=>store.get('cr_feed_proxy',''));
+  useEffect(()=>{store.set('cr_feed_proxy',feedProxy);},[feedProxy]);
+  const[aiScan,setAiScan]=useState(()=>store.get('cr_ai_scan',true));
+  useEffect(()=>{store.set('cr_ai_scan',aiScan);},[aiScan]);
+  const[ai,setAi]=useState(loadAI);
+  const[usage,setUsage]=useState({calls:0,tokens:0,last:null});
+  useEffect(()=>{const h=e=>setUsage(u=>({calls:u.calls+1,tokens:u.tokens+(e.detail.tokens||0),last:e.detail.at}));window.addEventListener('cr-ai-usage',h);return()=>window.removeEventListener('cr-ai-usage',h);},[]);const[showAI,setShowAI]=useState(false);
   const[aiBusy,setAiBusy]=useState('');const[aiErr,setAiErr]=useState('');
   const[brief,setBrief]=useState(null);
 
@@ -488,26 +605,41 @@ function App(){
     (!search||(s.title+' '+s.summary).toLowerCase().includes(search.toLowerCase()))
   ).sort((a,b)=>RISK_ORDER[effRisk(a)]-RISK_ORDER[effRisk(b)]||((b.date?.getTime()||0)-(a.date?.getTime()||0))),[pool,category,days,watchOnly,search,keywords]);
   const aiDismissed=signals.filter(s=>s.ai&&s.ai.relevant===false).length;
-  const counts={High:0,Medium:0,Low:0};visible.forEach(s=>counts[effRisk(s)]++);
+  const counts={High:0,Medium:0,Low:0,Unrated:0};visible.forEach(s=>counts[effRisk(s)]++);
 
   const runScan=async()=>{
     if(scanning)return;
     setScanning(true);setBrief(null);setAiErr('');
-    let done=0;setProgress('Contacting '+RSS_SOURCES.length+' sources…');
-    const results=await Promise.all(RSS_SOURCES.map(async src=>{
-      const r=await fetchFeed(src);done++;setProgress(done+' of '+RSS_SOURCES.length+' sources checked…');return{src,...r};
-    }));
+    const feeds=SOURCE_GROUPS.filter(g=>groups.includes(g.id)).flatMap(g=>g.feeds.map(f=>({...f,group:g.id})));
+    if(groups.includes('search'))keywords.forEach(k=>feeds.push({name:'Search: '+k+' (watchlist)',url:GN('"'+k+'"'),group:'search'}));
+    let done=0;setProgress('Contacting '+feeds.length+' sources…');
+    const results=await runPool(feeds.map(src=>async()=>{
+      const r=await fetchFeed(src,feedProxy);done++;setProgress(done+' of '+feeds.length+' sources checked…');return{src,...r};
+    }),4);
+    // Second pass: retry failed sources one at a time, after a pause, because free relays often refuse bursts.
+    const failedIdx=results.map((r,i)=>r.ok?-1:i).filter(i=>i>=0);
+    if(failedIdx.length){
+      await new Promise(res=>setTimeout(res,1500));
+      let k=0;
+      for(const i of failedIdx){
+        setProgress('Retrying '+(++k)+' of '+failedIdx.length+' sources that did not answer…');
+        const r=await fetchFeed(results[i].src,feedProxy);if(r.ok)results[i]={src:results[i].src,...r,retried:true};
+        await new Promise(res=>setTimeout(res,400));
+      }
+    }
     const seen=new Set();let fetched=0,offTopic=0,dupes=0,undated=0;const out=[];
     results.forEach(r=>r.items.forEach(item=>{
       fetched++;
       const tmp=document.createElement('div');tmp.innerHTML=String(item.description||'');
-      const title=String(item.title||'').replace(/\s+/g,' ').trim().slice(0,200);
+      let title=String(item.title||'').replace(/\s+/g,' ').trim();
+      if(r.src.group==='search'&&item.outlet&&title.endsWith(' - '+item.outlet))title=title.slice(0,-(item.outlet.length+3));
+      title=title.slice(0,200);
       const desc=(tmp.textContent||'').replace(/\s+/g,' ').trim().slice(0,800);
       if(title.length<6)return;
       const key=normTitle(title);if(seen.has(key)){dupes++;return;}seen.add(key);
       const c=classify(title,desc);if(!c.relevant)offTopic++;
       const date=parseDate(item.pubDate);if(!date)undated++;
-      out.push({id:String(out.length+1),title,summary:desc||title,source:r.src.name,date,link:safeUrl(item.link),...c});
+      out.push({id:String(out.length+1),title,summary:desc||title,source:r.src.group==='search'&&item.outlet?item.outlet+' (via '+r.src.name+')':r.src.name,date,link:safeUrl(item.link),...c});
     }));
     const t=themeCounts(out.filter(x=>x.relevant));
     const last=store.get('cr_last_themes',null);
@@ -515,7 +647,28 @@ function App(){
     store.set('cr_last_themes',{at:new Date().toISOString(),counts:t,n:out.length-offTopic});
     setCurThemes({counts:t,n:out.length-offTopic});
     setSignals(out);setSel(null);
-    setScan({at:new Date(),sources:results.map(r=>({name:r.src.name,ok:r.ok,count:r.items.length,error:r.error,via:r.via})),fetched,offTopic,dupes,undated});
+    setScan({at:new Date(),sources:results.map(r=>({name:r.src.name,ok:r.ok,count:r.items.length,error:r.error,via:r.via,retried:r.retried})),fetched,offTopic,dupes,undated});
+    if(aiReady&&aiScan){
+      const kwOk=x=>findTerms(x.title+' '+x.summary,keywords).length>0;
+      const todo=out.filter(x=>x.relevant||kwOk(x)).filter(x=>!x.date||daysOld(x.date)<=90).sort((a,b)=>(b.date?.getTime()||0)-(a.date?.getTime()||0)).slice(0,AI_SCAN_MAX);
+      const batches=[];for(let i=0;i<todo.length;i+=20)batches.push(todo.slice(i,i+20));
+      let doneAI=0,failed=0,lastErr='';
+      setProgress('DeepSeek is reviewing '+todo.length+' articles…');
+      await runPool(batches.map(batch=>async()=>{
+        try{const res=await aiTriage(ai,batch);Object.entries(res).forEach(([id,v])=>{const it=out.find(x=>x.id===id);if(it)it.ai=v;});}
+        catch(e){failed+=batch.length;lastErr=e.message;}
+        doneAI+=batch.length;setProgress('DeepSeek reviewed '+doneAI+' of '+todo.length+' articles…');
+        setSignals(out.slice());
+      }),2);
+      if(failed)setAiErr('DeepSeek could not review '+failed+' of '+todo.length+' articles; those keep their keyword flag. '+lastErr);
+      const er=x=>x.ai?.risk||x.risk;
+      const top=out.filter(x=>x.ai&&x.ai.relevant!==false).sort((a,b)=>RISK_ORDER[er(a)]-RISK_ORDER[er(b)]||((b.date?.getTime()||0)-(a.date?.getTime()||0))).slice(0,30);
+      if(top.length){
+        setProgress('DeepSeek is writing the brief…');
+        try{setBrief(await aiBrief(ai,top));}catch(e){setAiErr('Brief failed: '+e.message);}
+      }
+      setScan(sc=>({...sc,ai:{reviewed:todo.length-failed,asked:todo.length,model:ai.model}}));
+    }
     setScanning(false);setProgress('');
   };
 
@@ -544,8 +697,8 @@ function App(){
 
   if(!authed)return(
     <div style={{height:'100vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:12}}>
-      <div className="brand" style={{fontSize:26}}>CLIMATE RADAR</div>
-      <div className="sub" style={{marginBottom:20}}>Negotiation rapid support</div>
+      <div className="brand" style={{fontSize:32}}>Climate Radar V2.4</div>
+      <div className="sub gold" style={{marginBottom:20}}>Negotiation rapid support by Naif Alsalem</div>
       <input className="input" type="password" value={pin} onChange={e=>setPin(e.target.value)} onKeyDown={e=>e.key==='Enter'&&doAuth()} maxLength={32} placeholder="Access code" style={{width:220,textAlign:'center',fontSize:18,letterSpacing:4}} autoFocus/>
       <div style={{height:16,color:'var(--high)',fontSize:13}}>{pinErr}</div>
       <button className="btn primary" onClick={doAuth}>Enter</button>
@@ -560,11 +713,11 @@ function App(){
   return(
   <div className="app">
     <div className="header">
-      <div><div className="brand">CLIMATE RADAR</div><div className="sub">Negotiation rapid support by <a href="https://github.com/NaifAlsalem/ClimateRadar" target="_blank" rel="noopener noreferrer" style={{color:'inherit'}}>Naif Alsalem</a></div></div>
+      <div><div className="brand">Climate Radar V2.4</div><div className="sub gold">Negotiation rapid support by <a href="https://github.com/NaifAlsalem/ClimateRadar" target="_blank" rel="noopener noreferrer" style={{color:'inherit'}}>Naif Alsalem</a></div></div>
       <div className="spacer"/>
       <span className="pill" style={{color:status.c}}>{scanning?<span className="spin"/>:<span className="dot"/>}{status.t}</span>
       <button className="pill" style={{background:'none',color:aiReady?'var(--ai)':'var(--faint)'}} onClick={()=>setShowAI(true)} title="DeepSeek settings">
-        <span className="dot"/>{aiReady?'DeepSeek: '+ai.model:'DeepSeek: not set up'}
+        <span className="dot"/>{aiReady?'DeepSeek: '+ai.model+(usage.calls?' · '+usage.calls+' call'+(usage.calls===1?'':'s')+', '+usage.tokens.toLocaleString()+' tokens':' · no calls yet'):'DeepSeek: not set up'}
       </button>
       <button className="btn sm" onClick={()=>setTheme(theme==='dark'?'light':'dark')} title="Switch between dark and light mode" aria-label="Switch theme">{theme==='dark'?'☀ Light':'☾ Dark'}</button>
       <button className="btn sm" disabled={!visible.length} onClick={()=>makePDF(visible,brief,{scanAt:scan?.at,sourcesOk:okSources+'/'+(scan?.sources.length||0),model:ai.model})}>Export PDF</button>
@@ -575,17 +728,25 @@ function App(){
       <div className="side">
         <div className="radar-wrap"><Radar signals={visible.map(s=>({risk:effRisk(s)}))}/></div>
         <div className="counts">
-          {['High','Medium','Low'].map(r=><div key={r} className="count" style={{borderColor:RISK_HEX[r]+'55'}}><b style={{color:RISK_COLOR[r]}}>{counts[r]}</b><span>{r}</span></div>)}
+          {['High','Medium','Low','Unrated'].map(r=><div key={r} className="count" style={{borderColor:RISK_HEX[r]+'55'}}><b style={{color:RISK_COLOR[r]}}>{counts[r]}</b><span>{r}</span></div>)}
         </div>
-        <div className="note" style={{textAlign:'center'}}>Inner ring High, middle Medium, outer Low. Shows the {visible.length} signals in the current view.</div>
+        <div className="note" style={{textAlign:'center'}}>Inner ring High, then Medium, Low, and grey Unrated on the edge. Shows the {visible.length} signals in the current view.</div>
         <button className="btn primary" style={{width:'100%',padding:'11px'}} onClick={runScan} disabled={scanning}>{scanning?<span><span className="spin"/> Scanning…</span>:scan?'Scan again':'Run scan'}</button>
+        <details className="box">
+          <summary style={{cursor:'pointer',fontSize:13}}>Sources: {groups.length} of {SOURCE_GROUPS.length} groups on</summary>
+          {SOURCE_GROUPS.map(g=><label key={g.id} className="toggle" style={{display:'flex',marginTop:6}}><input type="checkbox" checked={groups.includes(g.id)} onChange={e=>setGroups(e.target.checked?[...groups,g.id]:groups.filter(x=>x!==g.id))}/> {g.label} ({g.feeds.length}{g.id==='search'?' + 1 per watchlist word':''})</label>)}
+          <div className="wl-note">Google News searches cover thousands of outlets, so far fewer stories are missed. Each watchlist word also gets its own search.</div>
+          <div className="field"><label>Your feed proxy (optional, most reliable)</label><input className="input" style={{width:'100%',fontSize:13}} value={feedProxy} onChange={e=>setFeedProxy(e.target.value.trim())} placeholder="https://climate-radar-proxy.your-name.workers.dev"/></div>
+          <div className="wl-note">Without it, feeds go through free public relays, which sometimes refuse requests. See docs/DEEPSEEK_SETUP.md.</div>
+        </details>
+        <label className="toggle" style={{alignSelf:'flex-start'}} title={aiReady?'':'Set up DeepSeek first'}><input type="checkbox" checked={aiScan&&aiReady} disabled={!aiReady} onChange={e=>setAiScan(e.target.checked)}/> Use DeepSeek in each scan{aiReady?' (up to '+AI_SCAN_MAX+' articles)':' (set up DeepSeek first)'}</label>
         {scan&&(
           <details className="box">
             <summary style={{cursor:'pointer',fontSize:13}}>{okSources} of {scan.sources.length} sources responded</summary>
             <table className="t" style={{marginTop:6}}><tbody>
-              {scan.sources.map(s=><tr key={s.name}><td>{s.name}</td><td style={{textAlign:'right',color:s.ok?'var(--low)':'var(--high)'}}>{s.ok?s.count+' items':s.error||'failed'}</td></tr>)}
+              {scan.sources.map(s=><tr key={s.name}><td>{s.name}</td><td style={{textAlign:'right',color:s.ok?'var(--low)':'var(--high)'}}>{s.ok?s.count+' items'+(s.retried?' (on retry)':''):<span title={s.error}>{(s.error||'failed').slice(0,90)}</span>}</td></tr>)}
             </tbody></table>
-            <div className="note" style={{marginTop:6}}>{scan.fetched} items fetched, {scan.dupes} duplicates removed, {scan.offTopic} set aside as off-topic (shown only if they match your watchlist){scan.undated?', '+scan.undated+' without a date':''}.</div>
+            <div className="note" style={{marginTop:6}}>{scan.fetched} items fetched, {scan.dupes} duplicates removed, {scan.offTopic} set aside as off-topic (shown only if they match your watchlist){scan.undated?', '+scan.undated+' without a date':''}.{scan.ai?' DeepSeek ('+scan.ai.model+') reviewed '+scan.ai.reviewed+' of '+scan.ai.asked+' articles in this scan.':' DeepSeek was not used in this scan.'}</div>
           </details>
         )}
         <div className="box">
@@ -615,9 +776,9 @@ function App(){
             {aiReady&&pool.length>0&&<button className="btn ai sm" onClick={runTriage} disabled={!!aiBusy||!visible.some(s=>!s.ai)} title="DeepSeek reviews up to 25 shown items that have not been checked yet">{aiBusy==='triage'?<span><span className="spin"/> Checking…</span>:'AI check top 25'}</button>}
           </div>
           <div className="content">
-            {scan&&<div className="summary-line">Showing {visible.length} of {pool.length} signals. Risk is a keyword flag until an item is AI-checked.{aiDismissed?' '+aiDismissed+' hidden as not relevant by AI.':''}</div>}
+            {scan&&<div className="summary-line">Showing {visible.length} of {pool.length} signals. Risk levels follow fixed criteria written into the code: {scan.ai?'the DeepSeek AI module applied them to '+scan.ai.reviewed+' articles in this scan (marked AI); the rest use coded keyword rules.':'coded keyword rules were used, as the DeepSeek AI module was not used in this scan.'} Criteria: <a href="https://github.com/NaifAlsalem/ClimateRadar" target="_blank" rel="noopener noreferrer">project page on GitHub</a> or contact Dr. Naif Alsalem.{aiDismissed?' '+aiDismissed+' hidden as not relevant by AI.':''}</div>}
             {!pool.length&&!scanning&&(
-              <div className="empty">{scan?<>No source returned relevant items.<br/>Free public relays may be down. Try again in a minute.</>:<>Press <b>Run scan</b> to fetch the latest news from {RSS_SOURCES.length} climate sources.</>}</div>)}
+              <div className="empty">{scan?<>No source returned relevant items.<br/>Free public relays may be down, or all source groups are switched off. Try again in a minute.</>:<>Press <b>Run scan</b> to fetch the latest news from the sources you have switched on.</>}</div>)}
             {pool.length>0&&!visible.length&&<div className="empty">No signals match these filters. Try "Any date" or clear the search.</div>}
             {visible.map(s=>{
               const r=effRisk(s);const hits=kwHits(s);
@@ -625,7 +786,7 @@ function App(){
                 <div key={s.id} className={'card'+(sel?.id===s.id?' on':'')} style={{borderLeftColor:RISK_COLOR[r]}} onClick={()=>setSel(sel?.id===s.id?null:s)}>
                   <div className="card-top"><h3>{s.title}</h3><RiskBadge risk={r} ai={!!s.ai?.risk}/></div>
                   <div className="why">
-                    {s.ai?.reason?<>AI: {s.ai.reason}</>:s.riskTerms.length?<>Flagged for: {s.riskTerms.join(', ')}</>:<>No risk words found. Default level.</>}
+                    {s.ai?.reason?<>AI: {s.ai.reason}</>:s.riskTerms.length?<>Flagged for: {s.riskTerms.join(', ')}</>:<>Not rated: no risk words found{aiReady?'. DeepSeek has not assessed it yet.':'. Set up DeepSeek to rate it.'}</>}
                   </div>
                   <div className="meta"><span>{s.source}</span><span>{fmtDate(s.date)}</span><span>{s.category}</span>{hits.length>0&&<span style={{color:'var(--accent)'}}>Watchlist: {hits.join(', ')}</span>}</div>
                 </div>);
@@ -638,7 +799,7 @@ function App(){
             {!pool.length?<div className="empty">Run a scan first. The brief is built only from what the scan finds.</div>:<>
               <div className="box" style={{marginBottom:14}}>
                 <h4>What this scan found</h4>
-                <div>{visible.length} signals in view: <b style={{color:'var(--high)'}}>{counts.High} high</b>, <b style={{color:'var(--med)'}}>{counts.Medium} medium</b>, <b style={{color:'var(--low)'}}>{counts.Low} low</b>.</div>
+                <div>{visible.length} signals in view: <b style={{color:'var(--high)'}}>{counts.High} high</b>, <b style={{color:'var(--med)'}}>{counts.Medium} medium</b>, <b style={{color:'var(--low)'}}>{counts.Low} low</b>{counts.Unrated?<>, {counts.Unrated} not rated</>:null}.</div>
                 <div className="note" style={{marginTop:4}}>From {okSources} of {scan.sources.length} sources at {fmtTime(scan.at)}.</div>
               </div>
 
@@ -703,7 +864,7 @@ function App(){
         <div style={{display:'flex',gap:6,flexWrap:'wrap'}}><RiskBadge risk={sel.risk}/><span className="badge" style={{color:'var(--muted)',borderColor:'var(--line2)'}}>{sel.category}</span></div>
         <div className="section"><h4>Feed summary</h4><div style={{color:'var(--muted)'}}>{sel.summary}</div></div>
         <div className="section"><h4>Why it is here</h4>
-          <div className="note">{sel.relevant?<>Matched topic words: {sel.relTerms.join(', ')}.</>:<>No climate topic words found. Shown only because it contains your watchlist words.</>}<br/>{sel.riskTerms.length?'Keyword risk flag "'+sel.risk+'" because of: '+sel.riskTerms.join(', ')+'.':'No risk words found, so the keyword flag is the default "Medium".'}{kwHits(sel).length?<><br/>Watchlist: {kwHits(sel).join(', ')}.</>:null}</div>
+          <div className="note">{sel.relevant?<>Matched topic words: {sel.relTerms.join(', ')}.</>:<>No climate topic words found. Shown only because it contains your watchlist words.</>}<br/>{sel.riskTerms.length?'Keyword risk flag "'+sel.risk+'" because of: '+sel.riskTerms.join(', ')+'.':'No risk words found, so it is not rated until DeepSeek assesses it.'}{kwHits(sel).length?<><br/>Watchlist: {kwHits(sel).join(', ')}.</>:null}</div>
         </div>
         <div className="section"><h4>AI assessment</h4>
           {sel.ai?<div className="ai-box">
