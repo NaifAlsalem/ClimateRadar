@@ -1,4 +1,4 @@
-# Climate Radar: A Strategic Intelligence Platform
+# Climate Radar: A dedicated Strategic Intelligence Platform
 
 > **Private Repository** · Authorized access only · Please contact: Naif Alsalem
 
