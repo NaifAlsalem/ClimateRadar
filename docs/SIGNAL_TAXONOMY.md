@@ -61,7 +61,7 @@ To change what is searched, edit `SEARCH_TOPICS` in `ClimateRadar.html`.
 
 ---
 
-**How DeepSeek assesses each article.** The risk levels and categories are defined in this document and written into the code. DeepSeek does not create them. For each article found, DeepSeek:
+## How DeepSeek assesses each article.** The risk levels and categories are defined in this document and written into the code. DeepSeek does not create them. For each article found, DeepSeek:
 
 1. Decides whether the article is in scope.
 2. Assigns a risk level (High, Medium or Low) using the definitions above.
