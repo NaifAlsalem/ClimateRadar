@@ -9,7 +9,7 @@
 **Climate Radar** is a browser-based strategic intelligence dashboard purpose-built for monitoring, analyzing, and reporting on global climate negotiation signals in real time. It surfaces risks, narrative shifts, and coalition opportunities relevant to Arab Group and Saudi negotiating positions across major international climate bodies.
 
 The platform requires no server, no installation, and no build step as it runs entirely as a single self-contained HTML file with PIN-protected access.
-Direct link to the platform: [▶ Open Climate Radar](https://naifalsalem.github.io/ClimateRadar/ClimateRadar.html)
+ [▶ Direct link to the platform:](https://naifalsalem.github.io/ClimateRadar/ClimateRadar.html)
 
 <img width="1586" height="1013" alt="image" src="https://github.com/user-attachments/assets/d1d29b06-a227-430d-9f19-3dac64764c73" />
 
