@@ -1,5 +1,5 @@
 /**
- * Climate Radar – proxy (Cloudflare Worker)
+ * Climate Radar – proxy (Cloudflare Worker) --(see me if you find this confusing or difficult to follow)
  *
  * Three jobs:
  *   POST /chat/completions  -> forwards to DeepSeek with the key kept on the server
