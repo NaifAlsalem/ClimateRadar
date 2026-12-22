@@ -7,17 +7,17 @@ This is a private project. Contributions are limited to authorized team members.
 
 ## Adding or Changing Sources
 
-Signals are collected live by each scan, so they are no longer typed into `index.html`.
+Signals are collected live by each scan, so they are no longer typed into `ClimateRadar.html`.
 
 1. Find the source's RSS feed URL and confirm it returns current articles
-2. In `index.html`, add `{name:'…',url:'…'}` to the right group in `SOURCE_GROUPS`
+2. In `ClimateRadar.html`, add `{name:'…',url:'…'}` to the right group in `SOURCE_GROUPS`
 3. If you use the proxy, add the site's domain to `FEED_HOSTS` in `proxy/deepseek-worker.js`
 4. Run a scan and check the source under "Sources responded"
 5. Update `CHANGELOG.md`
 
 ## Changing Risk Criteria
 
-Risk criteria are defined in `docs/SIGNAL_TAXONOMY.md`. If you change them, update both places in `index.html` so they stay consistent:
+Risk criteria are defined in `docs/SIGNAL_TAXONOMY.md`. If you change them, update both places in `ClimateRadar.html` so they stay consistent:
 - the DeepSeek instructions in `aiTriage`
 - the keyword lists `HIGH_TERMS`, `MEDIUM_TERMS`, `LOW_TERMS`, `OUT_OF_SCOPE_TERMS` and `POLICY_ANCHORS`
 
@@ -29,7 +29,7 @@ Risk criteria are defined in `docs/SIGNAL_TAXONOMY.md`. If you change them, upda
 
 1. Decide on a new PIN
 2. Generate the hash: `python3 -c "import hashlib; print(hashlib.sha256('NEWPIN'.encode()).hexdigest())"`
-3. Replace the `HASH` value in `index.html`
+3. Replace the `HASH` value in `ClimateRadar.html`
 4. Distribute the new PIN via secure channel to team members
 5. Do NOT commit the PIN in plaintext anywhere
 
@@ -37,7 +37,7 @@ Risk criteria are defined in `docs/SIGNAL_TAXONOMY.md`. If you change them, upda
 
 ## Code Style
 
-- Single file: all code and styles stay in `index.html`
+- Single file: all code and styles stay in `ClimateRadar.html`
 - Colours come from the CSS variables at the top, so light and dark themes both work
 - React state kept flat where possible
 - Comments in English

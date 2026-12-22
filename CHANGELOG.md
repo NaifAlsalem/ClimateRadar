@@ -5,6 +5,23 @@ All notable changes to Climate Radar are documented here.
 
 ---
 
+
+## [2.4.1] - 2026-12-22
+
+### Changed
+- **DeepSeek now finds and assesses every signal.** Each scan uses DeepSeek Search (`/v1/tools/search`) to look up articles from the last 30 days, then the DeepSeek AI model assesses each one against SIGNAL_TAXONOMY.md.
+- **No AI, no signals.** Without a working DeepSeek connection the scan does not run and the page shows nothing. Coded keyword ratings were removed from the display, the PDF and the brief.
+- News feeds are now optional ("Also read news feeds", off by default) and their articles are also assessed by DeepSeek.
+- Test connection checks both the AI model and DeepSeek Search. The header counts searches, AI calls and tokens.
+- PDF: signal titles wrap before the risk label, so they never run into it.
+- The proxy forwards `/v1/tools/search`.
+- The page is now `ClimateRadar.html` (tab title "ClimateRadar"). `index.html` redirects to it, so the GitHub Pages address keeps working.
+- Dark mode is the default; light mode stays one click away and is remembered.
+- Passcode page subtitle reads "Negotiation rapid support".
+
+### Removed
+- "AI check top 25" button and the "Use DeepSeek in each scan" switch (DeepSeek is now always used).
+
 ## [2.4.0] — 2026-12-21
 
 ### Added
