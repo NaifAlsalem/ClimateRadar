@@ -68,7 +68,7 @@ climate-radar/
 
 The platform is PIN-protected. Access credentials are distributed to authorized team members only via secure channel.
 
-To change the PIN: generate the SHA-256 hash of your new code and replace the `HASH` value in `ClimateRadar.html`.
+To change the PIN: generate the SHA-256 hash of your new code and replace the `HASH` value in `ClimateRadar.html`. Please contact me for guidance on how to setup a new personal PIN and/or APIs for the AI module. 
 
 ```bash
 # Generate a new PIN hash (example: new PIN is "9999")
@@ -140,15 +140,15 @@ Example:
 
 ---
 
-## Signal Sources
+## Signal (Intel) Sources
 
-Signals are looked up by **DeepSeek Search**: fixed search topics for each taxonomy category (UNFCCC and COP negotiations, Arab Group positions, CBAM, fossil fuel phase-out, carbon pricing, climate finance, subsidy reform, coalitions, IPCC / IEA / UNEP reports, stranded assets, OPEC and methane rules), plus one search per watchlist word, for the last 30 days.
+Signals are looked up by **DeepSeek Search**. These are fixed search topics for each taxonomy category (UNFCCC and COP negotiations, Arab Group positions, CBAM, fossil fuel phase-out, carbon pricing, climate finance, subsidy reform, coalitions, IPCC / IEA / UNEP reports, stranded assets, OPEC and methane rules), plus one search per watchlist word, for the last 30 days.
 
 Optionally, the app can also read about 25 news feeds (Carbon Brief, Climate Home News, UN News, IISD ENB, Arab News and others). Their articles are assessed by DeepSeek like everything else.
 
 ## DeepSeek AI module
 
-Climate Radar needs DeepSeek: without it a scan shows nothing. Each scan, DeepSeek Search finds the articles and the DeepSeek AI model assesses up to 160 of them against the criteria in [docs/SIGNAL_TAXONOMY.md](docs/SIGNAL_TAXONOMY.md) and writes a cited brief. Setup, costs and safeguards: [docs/DEEPSEEK_SETUP.md](docs/DEEPSEEK_SETUP.md).
+Climate Radar needs DeepSeek because without it a scan shows nothing. Each scan, DeepSeek Search finds the articles and the DeepSeek AI model assesses up to 160 of them against the criteria in [docs/SIGNAL_TAXONOMY.md](docs/SIGNAL_TAXONOMY.md) and writes a cited brief. Setup, costs and safeguards: [docs/DEEPSEEK_SETUP.md](docs/DEEPSEEK_SETUP.md).
 
 ---
 
