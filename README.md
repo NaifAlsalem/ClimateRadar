@@ -67,7 +67,7 @@ climate-radar/
 
 ## Access
 
-The platform is PIN-protected. Access credentials are distributed to authorized team members only via secure channel.
+The platform is PIN-protected. Access credentials are distributed to authorized team members only.
 
 To change the PIN: generate the SHA-256 hash of your new code and replace the `HASH` value in `ClimateRadar.html`. Please contact me for guidance on how to setup a new personal PIN and/or APIs for the AI module. 
 
