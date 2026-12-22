@@ -20,10 +20,9 @@ The platform requires no server, no installation, and no build step as it runs e
 
 ```
 climate-radar/
-├── ClimateRadar.html       # Main application (self-contained, PIN-protected)
-├── index.html              # Redirects to ClimateRadar.html (keeps the GitHub Pages address working)
+├── ClimateRadar.html       # Main application but also deployed on the GitHub-pages and/or the link above (PIN-protected)
 ├── proxy/
-│   └── deepseek-worker.js  # Optional Cloudflare Worker: DeepSeek key + feed proxy
+│   └── deepseek-worker.js  # Optional Cloudflare Worker: DeepSeek key + feed proxy (this is for future development where i will engage the wider team to use the radar)
 ├── docs/
 │   ├── USER_GUIDE.md       # End-user operational guide
 │   ├── SIGNAL_TAXONOMY.md  # Risk levels, categories and scope
@@ -32,7 +31,7 @@ climate-radar/
 │   ├── DEEPSEEK_SETUP.md   # AI module and proxy setup
 │
 ├── data/
-│   └── keyword_watchlist.json  # Reference list of recommended watchlist words (not read by the page)
+│   └── keyword_watchlist.json  # Reference list of recommended watchlist words
 ├── assets/
 │   └── README.md           # Asset management notes
 ├── archive/                # Outdated files kept for reference (see archive/README.md)
