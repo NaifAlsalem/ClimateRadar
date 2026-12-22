@@ -1,6 +1,6 @@
-# Climate Radar: A Strategic Intelligence Platform
+# Climate Radar: A dedicated Strategic Intelligence Platform
 
-> **Private Repository** · Authorized access only · Please contact: Dr. Naif Alsalem
+> **Private Repository** · Authorized access only · Please contact: Naif Alsalem
 
 ---
 
@@ -18,7 +18,8 @@ The platform requires no server, no installation, and no build step as it runs e
 
 ```
 climate-radar/
-├── index.html              # Main application (self-contained, PIN-protected)
+├── ClimateRadar.html       # Main application (self-contained, PIN-protected)
+├── index.html              # Redirects to ClimateRadar.html (keeps the GitHub Pages address working)
 ├── proxy/
 │   └── deepseek-worker.js  # Optional Cloudflare Worker: DeepSeek key + feed proxy
 ├── docs/
@@ -67,7 +68,7 @@ climate-radar/
 
 The platform is PIN-protected. Access credentials are distributed to authorized team members only via secure channel.
 
-To change the PIN: generate the SHA-256 hash of your new code and replace the `HASH` value in `index.html`.
+To change the PIN: generate the SHA-256 hash of your new code and replace the `HASH` value in `ClimateRadar.html`.
 
 ```bash
 # Generate a new PIN hash (example: new PIN is "9999")
@@ -78,7 +79,7 @@ python3 -c "import hashlib; print(hashlib.sha256('9999'.encode()).hexdigest())"
 
 ## Deployment
 
-**Local & straight up:** Download & open the `index.html` in any browser to get it launched. No server required.
+**Local & straight up:** Download & open the `ClimateRadar.html` in any browser to get it launched. No server required.
 
 **First time setup - clone the repository:**
 
@@ -87,7 +88,7 @@ Launch PowerShell or Command Prompt from your computer and then write these comm
 ```
 git clone https://github.com/NaifAlsalem/ClimateRadar.git
 cd ClimateRadar
-start index.html
+start ClimateRadar.html
 ```
 Example: 
 <img width="392" height="223" alt="Screenshot 2026-05-10 085932" src="https://github.com/user-attachments/assets/5bac257f-27fc-4f23-8644-2e7c9158315d" />
@@ -104,11 +105,11 @@ git clone https://github.com/NaifAlsalem/ClimateRadar.git climate-radar
 
 # Open the platform
 cd climate-radar
-start index.html
+start ClimateRadar.html
 
 # To get the latest updates
 git pull origin main
-start index.html
+start ClimateRadar.html
 
 # To start fresh — delete and reclone
 cd ~
@@ -140,19 +141,13 @@ Example:
 
 ## Signal Sources
 
-Sources are grouped and can be switched on or off in the app.
+Signals are looked up by **DeepSeek Search**: fixed search topics for each taxonomy category (UNFCCC and COP negotiations, Arab Group positions, CBAM, fossil fuel phase-out, carbon pricing, climate finance, subsidy reform, coalitions, IPCC / IEA / UNEP reports, stranded assets, OPEC and methane rules), plus one search per watchlist word, for the last 30 days.
 
-- **Climate news:** Carbon Brief, Climate Home News, Guardian Climate, BBC Science & Environment, Yale E360, Inside Climate News, Grist, Mongabay, DeSmog, CleanTechnica, E&E News
-- **UN and negotiations:** UN News Climate, IISD Earth Negotiations Bulletin
-- **Oil, gas and energy markets:** OilPrice.com, Rigzone
-- **Gulf and Middle East:** Arab News, The National (UAE), Al Jazeera
-- **Google News searches:** UNFCCC / COP, CBAM, fossil fuel transition, IPCC, Saudi / GCC climate, OPEC and climate policy, methane rules, plus one search per watchlist word
-
-Feeds are read through your own proxy if configured (see [docs/DEEPSEEK_SETUP.md](docs/DEEPSEEK_SETUP.md)), otherwise through free public relays.
+Optionally, the app can also read about 25 news feeds (Carbon Brief, Climate Home News, UN News, IISD ENB, Arab News and others). Their articles are assessed by DeepSeek like everything else.
 
 ## DeepSeek AI module
 
-Each scan can send up to 120 recent relevant articles to DeepSeek, which applies the criteria in [docs/SIGNAL_TAXONOMY.md](docs/SIGNAL_TAXONOMY.md) and writes a cited brief. Setup, costs and safeguards: [docs/DEEPSEEK_SETUP.md](docs/DEEPSEEK_SETUP.md).
+Climate Radar needs DeepSeek: without it a scan shows nothing. Each scan, DeepSeek Search finds the articles and the DeepSeek AI model assesses up to 160 of them against the criteria in [docs/SIGNAL_TAXONOMY.md](docs/SIGNAL_TAXONOMY.md) and writes a cited brief. Setup, costs and safeguards: [docs/DEEPSEEK_SETUP.md](docs/DEEPSEEK_SETUP.md).
 
 ---
 
@@ -166,22 +161,6 @@ The platform includes a searchable database of key UNFCCC decisions and IPCC rep
 
 ---
 
-## Moving beyond one HTML file
-
-See [docs/PLATFORM_OPTIONS.md](docs/PLATFORM_OPTIONS.md) for options (proxy, full web app, daily digest, desktop, Microsoft 365) and a recommendation.
-
----
-
-## Roadmap
-
-- [ ] Live API integration (UNFCCC, IEA public feeds)
-- [ ] Arabic language interface toggle
-- [ ] Multi-user access with role levels (we will need to have our own private server)
-- [ ] Automated weekly digest PDF via cron
-- [ ] Signal annotation and team notes
-- [ ] Historical signal archive viewer
-
----
 
 ## Confidentiality
 
