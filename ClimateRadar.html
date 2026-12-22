@@ -520,7 +520,7 @@ const makePDF=(signals,brief,meta)=>{
   doc.text(note,M,y,{lineHeightFactor:1.45});y+=note.length*3.85;
   const pre='For the full criteria, visit the project page on GitHub (';doc.text(pre,M,y);let lx=M+doc.getTextWidth(pre);
   doc.setTextColor(0,90,200);doc.textWithLink('github.com/NaifAlsalem/ClimateRadar',lx,y,{url:'https://github.com/NaifAlsalem/ClimateRadar'});lx+=doc.getTextWidth('github.com/NaifAlsalem/ClimateRadar');
-  doc.setTextColor(140,90,0);doc.text(') or reach out to Dr. Naif Alsalem at the Climate Change Negotiation Team.',lx,y);y+=7;
+  doc.setTextColor(140,90,0);doc.text(') or reach out to Naif Alsalem at the Climate Change Negotiation Team.',lx,y);y+=7;
   const cnt={High:0,Medium:0,Low:0,Unrated:0};signals.forEach(s=>cnt[s.ai?.risk||'Unrated']++);
   const cells=[['Signals',signals.length,[0,110,70],[232,242,237]],['High',cnt.High,RISK_RGB.High,RISK_BG.High],['Medium',cnt.Medium,RISK_RGB.Medium,RISK_BG.Medium],['Low',cnt.Low,RISK_RGB.Low,RISK_BG.Low],['Unrated',cnt.Unrated,RISK_RGB.Unrated,RISK_BG.Unrated]];
   const cw=(BW-4*3)/5;
@@ -863,7 +863,7 @@ function App(){
             {oosCount>0&&<label className="toggle" title="Security, military, market and other stories outside the climate policy and negotiation scope"><input type="checkbox" checked={showOOS} onChange={e=>setShowOOS(e.target.checked)}/> Show {oosCount} out of scope</label>}
           </div>
           <div className="content">
-            {scan&&<div className="summary-line">Showing {visible.length} of {pool.length} signals. Every signal was found by DeepSeek Search{scan.ai?.fromFeeds?' or the news feeds':''} and assessed by the DeepSeek AI module against fixed risk criteria written into the code. Criteria: <a href="https://github.com/NaifAlsalem/ClimateRadar" target="_blank" rel="noopener noreferrer">project page on GitHub</a> or reach out to Dr. Naif Alsalem at the Climate Change Negotiation Team.{oosCount&&!showOOS?' '+oosCount+' hidden as out of scope (security, markets, other non-policy news).':''}</div>}
+            {scan&&<div className="summary-line">Showing {visible.length} of {pool.length} signals. Every signal was found by DeepSeek Search{scan.ai?.fromFeeds?' or the news feeds':''} and assessed by the DeepSeek AI module against fixed risk criteria written into the code. Criteria: <a href="https://github.com/NaifAlsalem/ClimateRadar" target="_blank" rel="noopener noreferrer">project page on GitHub</a> or reach out to Naif Alsalem at the Climate Change Negotiation Team.{oosCount&&!showOOS?' '+oosCount+' hidden as out of scope (security, markets, other non-policy news).':''}</div>}
             {!pool.length&&!scanning&&(
               <div className="empty">{!aiReady?<>DeepSeek is not set up, so there is nothing to show.<br/>Climate Radar has no built-in or saved findings: every signal is found by DeepSeek Search and assessed by the DeepSeek AI module.<br/><button className="btn ai" style={{marginTop:12}} onClick={()=>setShowAI(true)}>Set up DeepSeek</button></>:scan?<>DeepSeek found no in-scope signals in this scan.{oosCount?' '+oosCount+' were judged out of scope.':''}</>:<>Press <b>Run scan</b>. DeepSeek Search looks up the latest articles and the DeepSeek AI module assesses each one.</>}</div>)}
             {pool.length>0&&!visible.length&&<div className="empty">No signals match these filters. Try "Any date" or clear the search.</div>}
