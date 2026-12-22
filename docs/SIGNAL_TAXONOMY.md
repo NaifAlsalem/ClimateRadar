@@ -45,13 +45,19 @@ Signals that are **informational or favorable** to current positions. May repres
 
 ## Dates
 
-Each signal shows the publication date given by its feed, or "Date unknown" if the feed gave none. The Signals tab filters by the last 7, 30 or 90 days, or any date.
+Each signal shows the publication date returned by DeepSeek Search (or by the news feed, if the optional feeds are on), or "Date unknown" if none was given. Articles older than 30 days are dropped. The Signals tab filters by the last 7, 30 or 90 days, or any date.
 
 ---
 
 ## Where signals come from
 
-Signals are no longer typed into `ClimateRadar.html`. Every scan collects them live from the sources switched on under **Sources**. To add a source, add an entry to `SOURCE_GROUPS` in `ClimateRadar.html` (and to `FEED_HOSTS` in `proxy/deepseek-worker.js` if you use the proxy).
+Signals are not stored in the page or in this repository. Every scan looks them up live with **DeepSeek Search**, which searches the web and returns real articles with their links.
+
+- **The search topics** are fixed in `ClimateRadar.html`, in the `SEARCH_TOPICS` list: 13 searches, at least one per category above. Each watchlist word adds one more search. In the app, open **What DeepSeek searches** in the left panel to see the full list.
+- **Optional news feeds:** ticking **Also read news feeds** in the same panel adds about 25 RSS feeds (the `SOURCE_GROUPS` list in `ClimateRadar.html`). This is off by default.
+- Every article, from either route, is assessed by the DeepSeek AI module before it can appear. Without DeepSeek nothing is shown.
+
+To change what is searched, edit `SEARCH_TOPICS` in `ClimateRadar.html`.
 
 ---
 
