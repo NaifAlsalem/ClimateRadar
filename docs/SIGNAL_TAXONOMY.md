@@ -61,13 +61,16 @@ To change what is searched, edit `SEARCH_TOPICS` in `ClimateRadar.html`.
 
 ---
 
-## How the live scan applies this taxonomy (V2.4)
+**How DeepSeek assesses each article.** The risk levels and categories are defined in this document and written into the code. DeepSeek does not create them. For each article found, DeepSeek:
 
-**Scope.** Only climate policy, UNFCCC / IPCC negotiations, climate narrative, climate finance, alliances, and Saudi / Arab Group strategic positioning in climate fora are in scope. Security, military or terrorism events (for example drone or missile attacks on oil facilities), accidents, oil and gas price moves and general business news are **out of scope**. They are hidden by default (a "Show out of scope" toggle brings them back) unless the article itself describes a direct climate-policy or negotiation consequence.
+1. Decides whether the article is in scope.
+2. Assigns a risk level (High, Medium or Low) using the definitions above.
+3. Assigns one of the six categories above.
+4. Gives a one-sentence reason and a quote from the article summary to support it.
 
-**DeepSeek Search.** Each scan searches for each category with fixed queries written into the code (for example "CBAM carbon border adjustment mechanism" for Policy, "Arab Group Saudi Arabia climate negotiations position" for Negotiation), plus one query per watchlist word, for the last 30 days.
+The page then checks that the quote really appears in the title or summary, and flags it if it does not.
 
-**DeepSeek AI module.** It receives the High / Medium / Low definitions and the six categories above and must give a reason and an exact quote from the article. It applies the criteria; it does not set them. Every signal shown was assessed this way: there is no keyword fallback, and the page shows nothing when DeepSeek is not connected.
+**If DeepSeek is not connected,** the page shows no signals. Risk levels are never assigned by keyword matching.
 
-The coded keyword lists in `ClimateRadar.html` are no longer used for risk levels. They only suggest a category when the AI gives none.
+**If DeepSeek does not return a category,** the page suggests one from the keyword lists in `ClimateRadar.html`. This is the only use of those lists in rating a signal, and it does not affect the risk level.
 
