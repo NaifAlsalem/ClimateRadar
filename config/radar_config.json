@@ -1,57 +1,78 @@
 {
+  "_note": "Reference only. ClimateRadar.html does not read this file. To change a setting, edit ClimateRadar.html and then update this file to match.",
   "platform": "Climate Radar",
-  "version": "2.1.0",
+  "version": "2.4.0",
   "classification": "CONFIDENTIAL",
   "owner": "Naif Alsalem",
   "organization": "Sustainability & Climate Change Agency",
-  "scan": {
-    "default_sources_count": 1284,
-    "sources_increment_per_scan_min": 12,
-    "sources_increment_per_scan_max": 50,
-    "scan_animation_step_ms": 550
+  "ai": {
+    "provider": "DeepSeek",
+    "endpoint": "https://api.deepseek.com",
+    "default_model": "deepseek-flash",
+    "temperature": 0.1,
+    "required_for_scan": true,
+    "max_articles_assessed_per_scan": 160,
+    "articles_per_batch": 20,
+    "max_signals_in_brief": 30
+  },
+  "search": {
+    "provider": "DeepSeek Search",
+    "period_days": 30,
+    "language": "en",
+    "max_results_per_query": 15,
+    "timeout_ms": 30000,
+    "one_query_per_watchlist_word": true,
+    "queries": [
+      { "category": "Negotiation", "query": "UNFCCC climate negotiations fossil fuel transition text" },
+      { "category": "Negotiation", "query": "COP climate summit negotiations draft decision" },
+      { "category": "Negotiation", "query": "Arab Group Saudi Arabia climate negotiations position" },
+      { "category": "Policy", "query": "CBAM carbon border adjustment mechanism" },
+      { "category": "Policy", "query": "fossil fuel phase-out policy" },
+      { "category": "Policy", "query": "carbon tax OR emissions trading oil gas" },
+      { "category": "Finance", "query": "climate finance goal developing countries fund" },
+      { "category": "Finance", "query": "fossil fuel subsidy reform climate" },
+      { "category": "Alliance", "query": "climate coalition fossil fuels High Ambition Coalition OR BASIC OR LMDC" },
+      { "category": "Narrative", "query": "IPCC OR IEA OR UNEP report fossil fuels" },
+      { "category": "Narrative", "query": "stranded assets oil producers energy transition" },
+      { "category": "Strategic", "query": "OPEC energy transition climate policy" },
+      { "category": "Strategic", "query": "methane regulation oil and gas" }
+    ]
+  },
+  "optional_news_feeds": {
+    "enabled_by_default": false,
+    "groups": [
+      "Climate news",
+      "UN and negotiations",
+      "Oil, gas and energy markets",
+      "Gulf and Middle East",
+      "Google News searches (all outlets)"
+    ]
+  },
+  "default_watchlist": ["fossil fuel", "CBAM", "phase-out"],
+  "display": {
+    "default_theme": "dark",
+    "date_filter_options_days": [7, 30, 90],
+    "default_date_filter_days": 30
   },
   "radar": {
-    "canvas_size_px": 340,
-    "sweep_speed": 0.018,
-    "trail_length": 10,
+    "canvas_size_px": 264,
+    "sweep_speed": 0.015,
     "risk_radius_map": {
-      "High": 0.35,
-      "Medium": 0.62,
-      "Low": 0.82
+      "High": 0.3,
+      "Medium": 0.58,
+      "Low": 0.83,
+      "Unrated": 0.95
     }
-  },
-  "freshness_thresholds_days": {
-    "new": 7,
-    "recent": 30,
-    "stale_threshold": 90
-  },
-  "link_verification": {
-    "timeout_ms": 7000,
-    "method": "HEAD",
-    "mode": "no-cors"
   },
   "pdf": {
     "format": "a4",
     "orientation": "portrait",
-    "footer_left": "Strategic Intelligence | Naif Alsalem",
-    "footer_right": "CONFIDENTIAL",
-    "font": "helvetica"
+    "font": "helvetica",
+    "header_labels": ["CONFIDENTIAL", "Science Department"],
+    "footer": "Page X of Y"
   },
   "security": {
     "pin_algorithm": "SHA-256",
-    "session_storage_key": "cr_auth",
-    "disable_devtools_shortcuts": true,
-    "disable_right_click": true
-  },
-  "monitored_sources": [
-    { "name": "IPCC", "url": "https://www.ipcc.ch", "priority": "Critical" },
-    { "name": "UNFCCC", "url": "https://unfccc.int", "priority": "Critical" },
-    { "name": "IEA", "url": "https://www.iea.org", "priority": "High" },
-    { "name": "UNEP", "url": "https://www.unep.org", "priority": "High" },
-    { "name": "G7", "url": "https://g7.gc.ca", "priority": "High" },
-    { "name": "EU Commission", "url": "https://ec.europa.eu", "priority": "High" },
-    { "name": "African Union", "url": "https://au.int", "priority": "Medium" },
-    { "name": "Global Methane Pledge", "url": "https://www.globalmethanepledge.org", "priority": "Medium" },
-    { "name": "Vision 2030", "url": "https://www.vision2030.gov.sa", "priority": "Strategic" }
-  ]
+    "session_storage_key": "cr_ok"
+  }
 }
