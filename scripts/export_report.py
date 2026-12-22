@@ -221,6 +221,8 @@ def run_scan(ds: DeepSeek, cfg: dict, days: int, watch: list) -> dict:
         "assessed": len(assessed),
         "out_of_scope": sum(1 for a in assessed if not a["ai"]["relevant"]),
         "signals": [a for a in assessed if a["ai"]["relevant"]],
+        # Kept so archive_signals.py and evaluate_ratings.py can check what DeepSeek left out.
+        "excluded": [a for a in assessed if not a["ai"]["relevant"]],
     }
 
 
@@ -268,8 +270,9 @@ def format_markdown(scan, signals):
 def format_json(scan, signals):
     def ser(s):
         return {**{k: v for k, v in s.items() if k != "date"}, "date": s["date"].isoformat() if s["date"] else None}
-    meta = {k: v for k, v in scan.items() if k not in ("signals", "generated")}
-    return json.dumps({"generated": scan["generated"].isoformat(), **meta, "note": NOTE, "signals": [ser(s) for s in signals]},
+    meta = {k: v for k, v in scan.items() if k not in ("signals", "excluded", "generated")}
+    return json.dumps({"generated": scan["generated"].isoformat(), **meta, "note": NOTE, "signals": [ser(s) for s in signals],
+                       "excluded": [ser(s) for s in scan.get("excluded", [])]},
                       ensure_ascii=False, indent=2)
 
 

@@ -1,0 +1,4 @@
+# Only needed by evaluate_ratings.py and export_excel.py
+openpyxl>=3.1
+# Only needed by compare_texts.py, for PDF files
+pypdf>=4.0
