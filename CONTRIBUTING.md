@@ -7,12 +7,15 @@ This is a private project. Contributions are limited to authorized team members.
 
 ## Adding or Changing Sources
 
-Signals are collected live by each scan, so they are no longer typed into `ClimateRadar.html`.
+Signals are looked up live by DeepSeek Search on each scan, so they are not typed into `ClimateRadar.html`.
 
+**To change what is searched:** edit the `SEARCH_TOPICS` list in `ClimateRadar.html` (one `{cat:'…',q:'…'}` per search; `cat` is a taxonomy category). Run a scan and check it under "Searches answered".
+
+**To add an optional news feed:**
 1. Find the source's RSS feed URL and confirm it returns current articles
 2. In `ClimateRadar.html`, add `{name:'…',url:'…'}` to the right group in `SOURCE_GROUPS`
 3. If you use the proxy, add the site's domain to `FEED_HOSTS` in `proxy/deepseek-worker.js`
-4. Run a scan and check the source under "Sources responded"
+4. Tick "Also read news feeds", run a scan and check the feed under "Searches and feeds answered"
 5. Update `CHANGELOG.md`
 
 ## Changing Risk Criteria
