@@ -30,7 +30,7 @@ climate-radar/
 │   ├── KEYWORD_GUIDE.md    # Watchlist and keyword guidance
 │   ├── ARCHITECTURE.md     # Technical design, scan pipeline, external services
 │   ├── DEEPSEEK_SETUP.md   # AI module and proxy setup
-│   └── PLATFORM_OPTIONS.md # Options beyond a single HTML file
+│
 ├── data/
 │   └── keyword_watchlist.json  # Reference list of recommended watchlist words (not read by the page)
 ├── assets/
