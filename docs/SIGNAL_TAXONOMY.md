@@ -43,61 +43,25 @@ Signals that are **informational or favorable** to current positions. May repres
 
 ---
 
-## Freshness System
+## Dates
 
-| Badge | Age | Meaning |
-|---|---|---|
-| 🟢 **NEW** | ≤ 7 days | Breaking development that is of high priority review |
-| 🟢 **RECENT** | 8–30 days | Active development that needs to be monitored closely |
-| 🟡 **Xd AGO** | 31–90 days | Background context serves as a situational awareness |
-| 🔴 **STALE** | > 90 days | Historical reference only |
+Each signal shows the publication date given by its feed, or "Date unknown" if the feed gave none. The Signals tab filters by the last 7, 30 or 90 days, or any date.
 
 ---
 
-## Adding New Signals
+## Where signals come from
 
-New signals are added directly inside `index.html`. There is no separate form or admin panel (this will be revisted for improvement later just to enhance the security/protection of the `index.html`. The signals live in the JavaScript code as a list called `ALL_ALERTS`.
+Signals are no longer typed into `ClimateRadar.html`. Every scan collects them live from the sources switched on under **Sources**. To add a source, add an entry to `SOURCE_GROUPS` in `ClimateRadar.html` (and to `FEED_HOSTS` in `proxy/deepseek-worker.js` if you use the proxy).
 
-**Finding the right place in the file**
-Open `index.html` in a text editor. Notepad works, but Notepad++ or Visual Studio Code are easier because they highlight the code structure and make it harder to introduce mistakes. Once the file is open, use Find (Ctrl+F) and search for `ALL_ALERTS`. This will jump you directly to the signal list.
+---
 
-Scroll to the bottom of the list. You will see the last signal entry ending with `}`, followed by a closing `]`;. Click just before that `]`; and paste your new signal entry there.
+## How the live scan applies this taxonomy (V2.4)
 
-**Signal structure**
-Use `data/signal_template.json` as the base structure. Each signal follows this format:
+**Scope.** Only climate policy, UNFCCC / IPCC negotiations, climate narrative, climate finance, alliances, and Saudi / Arab Group strategic positioning in climate fora are in scope. Security, military or terrorism events (for example drone or missile attacks on oil facilities), accidents, oil and gas price moves and general business news are **out of scope**. They are hidden by default (a "Show out of scope" toggle brings them back) unless the article itself describes a direct climate-policy or negotiation consequence.
 
-```json
-{
-  "id": <unique integer>,
-  "title": "Short descriptive title",
-  "source": "Institution name",
-  "risk": "High | Medium | Low",
-  "category": "Narrative | Policy | Negotiation | Finance | Alliance | Strategic",
-  "date": "daysAgo(N)  ← use the helper function",
-  "summary": "2-3 sentence strategic summary",
-  "link": "https://exact-page-url.org/specific-path",
-  "linkLabel": "domain.org / Page Title",
-  "linkNote": "Specific section or paragraph reference",
-  "kw": ["keyword1", "keyword2", "keyword3"]
-}
-```
-**Things to get right before saving**
+**DeepSeek Search.** Each scan searches for each category with fixed queries written into the code (for example "CBAM carbon border adjustment mechanism" for Policy, "Arab Group Saudi Arabia climate negotiations position" for Negotiation), plus one query per watchlist word, for the last 30 days.
 
-The `id` must be a unique number not already used by another signal. Check the existing entries and pick the next number in sequence.
-The `date` field uses `daysAgo(N)` rather than a hardcoded date. If the signal broke yesterday, use `daysAgo(1)`. If it was three days ago, use `daysAgo(3)`. This keeps the freshness badges accurate every time the file is opened.
-The `link` should point to the specific page where the signal is reported, not the homepage of the institution. The `linkNote` should go one step further and identify the exact section or paragraph so a reader can find it without searching.
-The `summary` should be written from a Saudi and Arab Group perspective, not just what happened, but why it matters strategically.
+**DeepSeek AI module.** It receives the High / Medium / Low definitions and the six categories above and must give a reason and an exact quote from the article. It applies the criteria; it does not set them. Every signal shown was assessed this way: there is no keyword fallback, and the page shows nothing when DeepSeek is not connected.
 
-**After saving**
+The coded keyword lists in `ClimateRadar.html` are no longer used for risk levels. They only suggest a category when the AI gives none.
 
-Save the file and open it in the browser to confirm the new signal appears. If the screen is blank or signals are not loading, the most common cause is a missing or extra comma. Check the entry immediately above where you added the new signal, it should end with `}`, not just `}`.
-
-**Important Tip:**
-Always save backup copy of the `index.html` to refer to it everytime you need to i.e., when you mess things up in it. 
-
-
-**Quality standards for signals:**
-1. Link must point to the specific page, not a homepage
-2. `linkNote` must identify the exact section where the signal is mentioned
-3. Keywords should include technical terms, institution names, and policy concepts
-4. Summary must include explicit reference to Saudi / Arab strategic implications
