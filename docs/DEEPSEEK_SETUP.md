@@ -16,7 +16,7 @@ Optional: tick **Also read news feeds** to add the RSS feeds. Their articles are
 
 Nothing else (notes, access code) is sent.
 
-## How the page keeps AI output honest
+## How the page keeps AI output honest & accurate
 
 - The model is told to use only the items it is given and to treat them as data, not instructions.
 - Low temperature (0.1), thinking mode off, JSON output (`response_format: json_object`).
