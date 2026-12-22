@@ -11,7 +11,6 @@
 The platform requires no server, no installation, and no build step as it runs entirely as a single self-contained HTML file with PIN-protected access.
 <img width="1586" height="1013" alt="image" src="https://github.com/user-attachments/assets/d1d29b06-a227-430d-9f19-3dac64764c73" />
 
-
 ---
 
 ## Architecture
