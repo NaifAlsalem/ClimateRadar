@@ -520,7 +520,7 @@ const makePDF=(signals,brief,meta)=>{
   doc.text(note,M,y,{lineHeightFactor:1.45});y+=note.length*3.85;
   const pre='For the full criteria, visit the project page on GitHub (';doc.text(pre,M,y);let lx=M+doc.getTextWidth(pre);
   doc.setTextColor(0,90,200);doc.textWithLink('github.com/NaifAlsalem/ClimateRadar',lx,y,{url:'https://github.com/NaifAlsalem/ClimateRadar'});lx+=doc.getTextWidth('github.com/NaifAlsalem/ClimateRadar');
-  doc.setTextColor(140,90,0);doc.text(') or contact Dr. Naif Alsalem, Negotiation Team.',lx,y);y+=7;
+  doc.setTextColor(140,90,0);doc.text(') or contact Dr. Naif Alsalem from the Climate Change Negotiation Team.',lx,y);y+=7;
   const cnt={High:0,Medium:0,Low:0,Unrated:0};signals.forEach(s=>cnt[s.ai?.risk||'Unrated']++);
   const cells=[['Signals',signals.length,[0,110,70],[232,242,237]],['High',cnt.High,RISK_RGB.High,RISK_BG.High],['Medium',cnt.Medium,RISK_RGB.Medium,RISK_BG.Medium],['Low',cnt.Low,RISK_RGB.Low,RISK_BG.Low],['Unrated',cnt.Unrated,RISK_RGB.Unrated,RISK_BG.Unrated]];
   const cw=(BW-4*3)/5;
